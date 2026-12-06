@@ -7,9 +7,9 @@
   // to switch every package CTA to direct paid checkout in 10 seconds.
   // GitHub Issue URLs automatically receive ?title=...&body=... with the sanitized scope brief.
   const CHECKOUT_LINKS = {
-    rescue: 'https://github.com/randysalars/agentops-kit/issues/new',
-    sprint: 'https://github.com/randysalars/agentops-kit/issues/new',
-    retainer: 'https://github.com/randysalars/agentops-kit/issues/new',
+    rescue: 'https://buy.stripe.com/4gMeVe1zS3m5flq2Lx2Fa0c',
+    sprint: 'https://buy.stripe.com/aFa6oIfqI4q9ddi0Dp2Fa0d',
+    retainer: 'https://buy.stripe.com/28E4gAdiA6yh3CIadZ2Fa0e',
   };
 
   const INTAKE_PACKAGES = {
@@ -845,10 +845,13 @@
 
     const resolved = resolveCheckoutHref(pkgKey, pkg.issueTitle, briefText);
     elements.intakeCtaLink.setAttribute('href', resolved.href);
+    elements.intakeCtaLink.textContent = resolved.isGithubIssue
+      ? 'Open Pre-Filled Inquiry'
+      : 'Proceed to Stripe Checkout';
     if (elements.intakeCtaNote) {
       elements.intakeCtaNote.textContent = resolved.isGithubIssue
         ? 'Opens a pre-filled GitHub Issue on agentops-kit (or swap CHECKOUT_LINKS in app.js for Stripe/Contra).'
-        : 'Opens direct Stripe/Contra checkout for this package. Copy your intake brief above to include at kickoff.';
+        : 'Opens direct Stripe checkout for this package. Copy your intake brief above to include at kickoff.';
     }
   }
 
