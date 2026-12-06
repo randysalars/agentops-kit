@@ -1,6 +1,59 @@
 'use strict';
 
 (() => {
+  // Configurable commercial checkout / intake endpoints.
+  // Replace any GitHub Issue base URL below with a live Stripe Payment Link
+  // (e.g. 'https://buy.stripe.com/...') or Contra package URL (e.g. 'https://contra.com/...')
+  // to switch every package CTA to direct paid checkout in 10 seconds.
+  // GitHub Issue URLs automatically receive ?title=...&body=... with the sanitized scope brief.
+  const CHECKOUT_LINKS = {
+    rescue: 'https://github.com/randysalars/agentops-kit/issues/new',
+    sprint: 'https://github.com/randysalars/agentops-kit/issues/new',
+    retainer: 'https://github.com/randysalars/agentops-kit/issues/new',
+  };
+
+  const INTAKE_PACKAGES = {
+    rescue: {
+      id: 'rescue',
+      name: 'MCP Schema & Token-Tax Rescue',
+      priceLabel: '$399 (Fixed Scope · 48h delivery)',
+      paymentTerms: '100% fixed fee ($399) via Stripe Payment Link or Contra rail',
+      issueTitle: 'MCP Schema & Token-Tax Rescue ($399) Inquiry',
+      deliverables: [
+        'Fix OpenAI Strict & Gemini breaking tool schemas',
+        'Cut recurring tools/list prompt token tax',
+        'Deliver reviewed Pull Request + agentgate.lock.json + CI gate',
+      ],
+    },
+    sprint: {
+      id: 'sprint',
+      name: 'AI Agent & MCP Hardening Sprint',
+      priceLabel: '$1,500 (5-7 days · $750 upfront / $750 on final PR)',
+      paymentTerms: '50/50 split ($750 upfront / $750 on final PR) + 1-page MSA via Stripe or Contra',
+      issueTitle: 'AI Agent & MCP Hardening Sprint ($1,500) Inquiry',
+      deliverables: [
+        'mcpcheck 3-model schema compliance (Claude, OpenAI Strict, Gemini)',
+        'agentgate command firewall + Claude/Codex PreToolUse hooks',
+        'Dev/prod credential isolation review + SHA-256 lockfiles',
+        'swarmtrace cost/cache baseline + JUnit CI regression evals',
+      ],
+    },
+    retainer: {
+      id: 'retainer',
+      name: 'Monthly Agent-Ops Care Retainer',
+      priceLabel: '$450/mo (Up to 4 reviewed PRs/mo)',
+      paymentTerms: '$450/month recurring via Stripe Payment Link or Contra rail',
+      issueTitle: 'Monthly Agent-Ops Care Retainer ($450/mo) Inquiry',
+      deliverables: [
+        'Weekly MCP schema drift & rug-pull lockfile monitoring',
+        'Model-upgrade A/B trajectory evals before switching models',
+        'Priority triage & up to 4 reviewed PRs per month',
+      ],
+    },
+  };
+
+  const DEFAULT_BLOCKER_TEXT = 'OpenAI strict schema failures, high token spend, or missing prod guardrails';
+
   const WORKDAYS_PER_MONTH = 22;
   const MONTHS_PER_YEAR = 12;
   const TOKENS_PER_TOOL = 260;
@@ -184,6 +237,18 @@
     benchmarkStatus: document.getElementById('benchmark-status'),
     benchmarkTbody: document.getElementById('benchmark-tbody'),
     benchmarkChips: Array.from(document.querySelectorAll('#mcp-benchmark .chip-btn[data-filter]')),
+
+    intakeSection: document.getElementById('intake-generator'),
+    intakeForm: document.getElementById('intake-form'),
+    intakePackage: document.getElementById('intake-package'),
+    intakeRepo: document.getElementById('intake-repo'),
+    intakeBlocker: document.getElementById('intake-blocker'),
+    intakeStatus: document.getElementById('intake-status'),
+    intakeBriefCode: document.getElementById('intake-brief-code'),
+    intakeCtaLink: document.getElementById('intake-cta-link'),
+    intakeCtaNote: document.getElementById('intake-cta-note'),
+    intakeStackChecks: Array.from(document.querySelectorAll('#intake-form input[name="stack"]')),
+    tierSelectButtons: Array.from(document.querySelectorAll('#services button[data-select-package]')),
   };
 
   function formatUsd(amount) {
@@ -640,6 +705,170 @@
     });
   }
 
+  // Intake Scope & Brief Generator (100% client-side, CSP connect-src 'none' safe)
+  function sanitizeRepoUrl(raw) {
+    if (typeof raw !== 'string') {
+      return { value: '(not provided yet — will share privately at kickoff)', note: '' };
+    }
+    const trimmed = raw.trim();
+    if (!trimmed) {
+      return { value: '(not provided yet — will share privately at kickoff)', note: '' };
+    }
+
+    const stripped = trimmed
+      .replace(/[\u0000-\u001F\u007F<>"'`]/g, '')
+      .slice(0, 160);
+
+    if (!stripped) {
+      return {
+        value: '(omitted — enter an https:// URL or org/repo slug)',
+        note: 'Unsupported characters stripped from repository input.',
+      };
+    }
+
+    if (/^(?:javascript|data|vbscript):/i.test(stripped)) {
+      return {
+        value: '(omitted — enter an https:// URL or org/repo slug)',
+        note: 'Unsupported repository URL scheme; omitted from brief.',
+      };
+    }
+
+    if (/^https?:\/\//i.test(stripped)) {
+      try {
+        const parsed = new URL(stripped);
+        if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+          return {
+            value: parsed.href,
+            note: stripped !== trimmed ? 'Sanitized unsafe characters from repository URL.' : '',
+          };
+        }
+      } catch {
+        return {
+          value: '(omitted — enter a valid https:// URL or org/repo slug)',
+          note: 'Invalid repository URL format; omitted from brief.',
+        };
+      }
+    }
+
+    const safeSlug = stripped.replace(/[^a-zA-Z0-9._/@:-]/g, '');
+    if (!safeSlug) {
+      return {
+        value: '(omitted — enter a valid https:// URL or org/repo slug)',
+        note: 'Unsupported characters stripped from repository input.',
+      };
+    }
+
+    return {
+      value: safeSlug,
+      note: safeSlug !== trimmed ? 'Sanitized repository identifier.' : '',
+    };
+  }
+
+  function sanitizeBlockerText(raw) {
+    if (typeof raw !== 'string') return DEFAULT_BLOCKER_TEXT;
+    const cleaned = raw
+      .replace(/[\u0000-\u001F\u007F]+/g, ' ')
+      .replace(/[<>]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 200);
+    return cleaned || DEFAULT_BLOCKER_TEXT;
+  }
+
+  function buildIntakeBrief(pkg, repoValue, selectedStacks, blockerText) {
+    const stackLine = selectedStacks.length > 0 ? selectedStacks.join(', ') : 'Not specified yet';
+    return [
+      `## AgentOps Hardening Scope Brief — ${pkg.name}`,
+      `- Package: ${pkg.name} — ${pkg.priceLabel}`,
+      `- Payment & Delivery: ${pkg.paymentTerms} (PR-only delivery)`,
+      `- Repository: ${repoValue}`,
+      `- Primary Stack: ${stackLine}`,
+      `- Primary Blocker: ${blockerText}`,
+      '',
+      '### Included Deliverables',
+      ...pkg.deliverables.map((item) => `- [ ] ${item}`),
+      '',
+      '### Delivery & Security Guardrails',
+      '- PR-only delivery: all changes submitted via Pull Request for review and merge (no live production DB mutations).',
+      '- AI tooling: zero-training commercial API terms; no contractual ZDR claimed without an executed Enterprise ZDR addendum.',
+      '- Repo hygiene: regulated PII/PHI and raw .env production secrets excluded prior to kickoff.',
+    ].join('\n');
+  }
+
+  function resolveCheckoutHref(pkgKey, issueTitle, briefText) {
+    const fallback = 'https://github.com/randysalars/agentops-kit/issues/new';
+    const rawTarget = CHECKOUT_LINKS[pkgKey] || CHECKOUT_LINKS.sprint || fallback;
+    try {
+      const url = new URL(rawTarget);
+      if (url.protocol !== 'https:') {
+        return { href: fallback, isGithubIssue: true };
+      }
+      const isGithubIssue =
+        url.hostname === 'github.com' && url.pathname.endsWith('/issues/new');
+      if (isGithubIssue) {
+        url.searchParams.set('title', issueTitle);
+        url.searchParams.set('body', briefText.slice(0, 1800));
+      }
+      return { href: url.href, isGithubIssue };
+    } catch {
+      return { href: fallback, isGithubIssue: true };
+    }
+  }
+
+  function updateIntakeGenerator() {
+    if (!elements.intakePackage || !elements.intakeBriefCode || !elements.intakeCtaLink) return;
+
+    const pkgKey = Object.hasOwn(INTAKE_PACKAGES, elements.intakePackage.value)
+      ? elements.intakePackage.value
+      : 'sprint';
+    const pkg = INTAKE_PACKAGES[pkgKey];
+
+    const repoCheck = sanitizeRepoUrl(elements.intakeRepo ? elements.intakeRepo.value : '');
+    const selectedStacks = elements.intakeStackChecks
+      .filter((cb) => cb.checked)
+      .map((cb) => cb.value);
+    const blockerText = sanitizeBlockerText(
+      elements.intakeBlocker ? elements.intakeBlocker.value : ''
+    );
+
+    const statusParts = [];
+    if (repoCheck.note) statusParts.push(repoCheck.note);
+    if (selectedStacks.length === 0) {
+      statusParts.push('Select at least one stack item to sharpen your scope brief.');
+    }
+    if (elements.intakeStatus) {
+      elements.intakeStatus.textContent = statusParts.join(' ');
+    }
+
+    const briefText = buildIntakeBrief(pkg, repoCheck.value, selectedStacks, blockerText);
+    elements.intakeBriefCode.textContent = briefText;
+
+    const resolved = resolveCheckoutHref(pkgKey, pkg.issueTitle, briefText);
+    elements.intakeCtaLink.setAttribute('href', resolved.href);
+    if (elements.intakeCtaNote) {
+      elements.intakeCtaNote.textContent = resolved.isGithubIssue
+        ? 'Opens a pre-filled GitHub Issue on agentops-kit (or swap CHECKOUT_LINKS in app.js for Stripe/Contra).'
+        : 'Opens direct Stripe/Contra checkout for this package. Copy your intake brief above to include at kickoff.';
+    }
+  }
+
+  function selectServicePackage(pkgKey) {
+    if (!elements.intakePackage || !Object.hasOwn(INTAKE_PACKAGES, pkgKey)) return;
+    elements.intakePackage.value = pkgKey;
+    updateIntakeGenerator();
+
+    if (elements.intakeSection) {
+      const reducedMotion =
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      elements.intakeSection.scrollIntoView({
+        behavior: reducedMotion ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    }
+    elements.intakePackage.focus({ preventScroll: true });
+  }
+
   // Event bindings
   for (const el of [elements.agents, elements.turns, elements.tools, elements.waste]) {
     el.addEventListener('input', updateRoi);
@@ -675,7 +904,30 @@
     elements.benchmarkModel.addEventListener('change', renderBenchmark);
   }
 
+  if (elements.intakeForm) {
+    elements.intakeForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      updateIntakeGenerator();
+    });
+  }
+  if (elements.intakePackage) {
+    elements.intakePackage.addEventListener('change', updateIntakeGenerator);
+  }
+  for (const el of [elements.intakeRepo, elements.intakeBlocker]) {
+    if (el) el.addEventListener('input', updateIntakeGenerator);
+  }
+  for (const cb of elements.intakeStackChecks) {
+    cb.addEventListener('change', updateIntakeGenerator);
+  }
+  for (const btn of elements.tierSelectButtons) {
+    btn.addEventListener('click', () => {
+      const pkgKey = btn.getAttribute('data-select-package');
+      if (pkgKey) selectServicePackage(pkgKey);
+    });
+  }
+
   updateRoi();
   renderBenchmark();
   updateCiBuilder();
+  updateIntakeGenerator();
 })();

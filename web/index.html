@@ -517,75 +517,211 @@
     <section id="services" class="section-block" aria-labelledby="services-heading">
       <div class="section-header">
         <div>
-          <p class="eyebrow">OPEN-CORE MIT SUITE + COMMERCIAL ENGINEERING SERVICES</p>
-          <h2 id="services-heading">Self-serve open source today, or fixed-scope hardening for production teams</h2>
+          <p class="eyebrow">OPEN-CORE MIT SUITE + COMMERCIAL HARDENING PACKAGES</p>
+          <h2 id="services-heading">Free MIT open source today, or fixed-scope PR hardening for production teams</h2>
           <p class="section-sub">
-            Every core CLI, GitHub Action, and zero-upload browser workbench is permanently MIT-licensed. Commercial sprints and retainers support teams needing hands-on schema cleanup, lockfiles, and CI eval rollout.
+            Every CLI, GitHub Action, and offline browser workbench is permanently MIT-licensed (<code>$0</code>). Commercial B2B engineering packages deliver reviewed Pull Requests via Stripe Payment Link or Contra, with a 50/50 split on Hardening Sprints.
           </p>
         </div>
       </div>
 
+      <div class="opencore-strip" role="region" aria-labelledby="tier-oss">
+        <div class="opencore-copy">
+          <div class="opencore-meta">
+            <span class="stage-badge badge-ok">$0 · MIT Open Source</span>
+            <h3 id="tier-oss" class="opencore-title">Complete 4-Repo Open-Core Suite</h3>
+          </div>
+          <p class="opencore-desc">
+            Self-serve <code>agentops-kit</code>, <code>mcpcheck-cli</code>, <code>agentgate-cli</code>, and <code>swarmtrace-cli</code> with zero telemetry, zero uploads (<code>CSP: connect-src 'none'</code>), SARIF 2.1.0, JUnit XML, and SHA-256 lockfiles.
+          </p>
+        </div>
+        <div class="opencore-actions">
+          <a class="btn btn-ghost btn-sm" href="https://github.com/randysalars/agentops-kit" target="_blank" rel="noopener noreferrer">Browse GitHub Repositories</a>
+        </div>
+      </div>
+
       <div class="services-grid">
-        <article class="tier-card" aria-labelledby="tier-oss">
+        <article class="tier-card" aria-labelledby="tier-rescue">
           <div class="tier-head">
-            <span class="stage-badge badge-ok">Self-Serve</span>
-            <h3 id="tier-oss">Open-Core MIT Suite</h3>
-            <p class="tier-price">$0 <span class="tier-cadence">· Live Today</span></p>
+            <span class="stage-badge badge-info">Package A · 48h Delivery</span>
+            <h3 id="tier-rescue">MCP Schema &amp; Token-Tax Rescue</h3>
+            <p class="tier-price">$399 <span class="tier-cadence">· Fixed Scope · PR-Only</span></p>
           </div>
           <p class="tier-desc">
-            Full source code, zero-dependency Node.js CLIs, composite GitHub Actions, and zero-upload Cloudflare Workers workbenches.
+            Fast schema remediation to eliminate OpenAI Strict and Gemini tool rejections while cutting recurring <code>tools/list</code> context tax.
           </p>
           <ul class="tier-list">
-            <li><code>mcpcheck-cli</code>, <code>agentgate-cli</code>, <code>swarmtrace-cli</code> &amp; <code>agentops-kit</code></li>
-            <li>Offline browser workbenches enforced by <code>connect-src 'none'</code></li>
-            <li>SARIF 2.1.0, JUnit XML, HTML reports &amp; SHA-256 tool lockfiles</li>
-            <li>MIT license with zero telemetry or usage gates</li>
+            <li>Fix OpenAI Strict &amp; Gemini breaking tool schemas</li>
+            <li>Cut recurring <code>tools/list</code> prompt token tax</li>
+            <li>Deliver reviewed PR + <code>agentgate.lock.json</code> + CI gate</li>
+            <li>Stripe Payment Link or Contra rail</li>
           </ul>
           <div class="tier-cta">
-            <a class="btn btn-secondary" href="https://github.com/randysalars/agentops-kit" target="_blank" rel="noopener noreferrer">Browse GitHub Repositories</a>
+            <button type="button" class="btn btn-secondary tier-select-btn" data-select-package="rescue">Select Rescue ($399)</button>
           </div>
         </article>
 
         <article class="tier-card tier-featured" aria-labelledby="tier-sprint">
           <div class="tier-head">
-            <span class="stage-badge badge-warn">Fixed Scope · 3–5 Days</span>
+            <span class="stage-badge badge-warn">Package B · 5–7 Days · Most Popular</span>
             <h3 id="tier-sprint">AI Agent &amp; MCP Hardening Sprint</h3>
-            <p class="tier-price">$1,500 <span class="tier-cadence">· Fixed Scope</span></p>
+            <p class="tier-price">$1,500 <span class="tier-cadence">· $750 upfront / $750 on final PR</span></p>
           </div>
           <p class="tier-desc">
-            Hands-on implementation to normalize your MCP tool definitions, lock down agent execution boundaries, and baseline token waste.
+            Full 3-pillar production hardening rollout across your MCP servers, coding agent hooks, credential boundaries, and CI eval gates.
           </p>
           <ul class="tier-list">
-            <li>Full <code>mcpcheck</code> 3-model schema normalization &amp; token-tax reduction</li>
-            <li><code>agentgate</code> CI gate, SHA-256 lockfiles &amp; <code>PreToolUse</code> firewall hooks</li>
-            <li>Isolated dev/prod credential boundary review</li>
-            <li><code>swarmtrace</code> baseline cost/cache audit + CI regression evals</li>
+            <li><code>mcpcheck</code> 3-model compliance (Claude, OpenAI Strict, Gemini)</li>
+            <li><code>agentgate</code> command firewall + Claude/Codex <code>PreToolUse</code> hooks</li>
+            <li>Dev/prod credential isolation + SHA-256 lockfiles</li>
+            <li><code>swarmtrace</code> cost/cache baseline + JUnit CI evals</li>
+            <li>PR-only delivery + 1-page MSA (Stripe or Contra)</li>
           </ul>
           <div class="tier-cta">
-            <a class="btn btn-primary" href="https://github.com/randysalars/agentops-kit/issues/new?title=Hardening+Sprint+Inquiry" target="_blank" rel="noopener noreferrer">Request Hardening Sprint</a>
+            <button type="button" class="btn btn-primary tier-select-btn" data-select-package="sprint">Select Sprint ($1,500)</button>
           </div>
         </article>
 
         <article class="tier-card" aria-labelledby="tier-retainer">
           <div class="tier-head">
-            <span class="stage-badge badge-info">Ongoing Ops</span>
+            <span class="stage-badge badge-ok">Package C · Up to 4 PRs/mo</span>
             <h3 id="tier-retainer">Monthly Agent-Ops Care Retainer</h3>
-            <p class="tier-price">$450 <span class="tier-cadence">/ month</span></p>
+            <p class="tier-price">$450 <span class="tier-cadence">/ month · Up to 4 PRs/mo</span></p>
           </div>
           <p class="tier-desc">
-            Continuous schema drift protection, model-upgrade A/B trajectory evals, and monthly token-waste optimization for active agent teams.
+            Continuous schema drift protection, model-upgrade A/B trajectory evals, and priority triage for active production agent teams.
           </p>
           <ul class="tier-list">
-            <li>Nightly MCP schema drift &amp; rug-pull lockfile monitoring</li>
+            <li>Weekly MCP schema drift &amp; rug-pull lockfile monitoring</li>
             <li>Model-upgrade A/B trajectory evals before switching models</li>
-            <li>Monthly token-waste &amp; prompt-cache optimization reports</li>
-            <li>Priority rule updates for new MCP &amp; agent client formats</li>
+            <li>Priority triage &amp; rule updates for new MCP / client formats</li>
+            <li>PR-only delivery via Stripe Payment Link or Contra</li>
           </ul>
           <div class="tier-cta">
-            <a class="btn btn-secondary" href="https://github.com/randysalars/agentops-kit/issues/new?title=Agent-Ops+Care+Retainer+Inquiry" target="_blank" rel="noopener noreferrer">Inquire via GitHub Issues</a>
+            <button type="button" class="btn btn-secondary tier-select-btn" data-select-package="retainer">Select Retainer ($450/mo)</button>
           </div>
         </article>
       </div>
+
+      <section id="intake-generator" class="intake-section" aria-labelledby="intake-heading">
+        <div class="two-col-grid">
+          <section class="panel-card" aria-labelledby="intake-form-heading">
+            <div class="panel-head">
+              <div>
+                <h3 id="intake-heading">60-Second Scope &amp; Intake Brief Generator</h3>
+                <p class="panel-sub">Generates your PR-only engagement brief 100% locally under <code>CSP: connect-src 'none'</code> with zero form network submissions.</p>
+              </div>
+            </div>
+
+            <form id="intake-form" class="form-stack" novalidate>
+              <div class="control-item">
+                <label id="intake-form-heading" for="intake-package" class="field-label">Selected Package</label>
+                <select id="intake-package" name="package" class="select-input">
+                  <option value="rescue">$399 MCP Schema Rescue</option>
+                  <option value="sprint" selected>$1,500 Full 3-Pillar Hardening Sprint</option>
+                  <option value="retainer">$450/mo Monthly Care Retainer</option>
+                </select>
+              </div>
+
+              <div class="control-item">
+                <label for="intake-repo" class="field-label">Repository URL <span class="field-opt">(optional)</span></label>
+                <input
+                  type="url"
+                  id="intake-repo"
+                  name="repo"
+                  class="text-input mono"
+                  placeholder="https://github.com/org/repo"
+                  maxlength="160"
+                  autocomplete="off"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  enterkeyhint="next"
+                  aria-describedby="intake-repo-hint"
+                >
+                <p id="intake-repo-hint" class="field-hint">Sanitized locally; leave blank if your repository is private until kickoff.</p>
+              </div>
+
+              <fieldset class="control-fieldset">
+                <legend class="field-label">Primary Stack</legend>
+                <div class="stack-check-grid" role="group" aria-label="Primary Stack">
+                  <label class="checkbox-row checkbox-compact" for="intake-stack-mcp">
+                    <input type="checkbox" id="intake-stack-mcp" name="stack" value="MCP Server" checked>
+                    <span class="checkbox-title">MCP Server</span>
+                  </label>
+                  <label class="checkbox-row checkbox-compact" for="intake-stack-claude">
+                    <input type="checkbox" id="intake-stack-claude" name="stack" value="Claude Code / Codex">
+                    <span class="checkbox-title">Claude Code / Codex</span>
+                  </label>
+                  <label class="checkbox-row checkbox-compact" for="intake-stack-agents">
+                    <input type="checkbox" id="intake-stack-agents" name="stack" value="OpenAI / Gemini Agents">
+                    <span class="checkbox-title">OpenAI / Gemini Agents</span>
+                  </label>
+                  <label class="checkbox-row checkbox-compact" for="intake-stack-swarm">
+                    <input type="checkbox" id="intake-stack-swarm" name="stack" value="Multi-Agent Swarm">
+                    <span class="checkbox-title">Multi-Agent Swarm</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="control-item">
+                <label for="intake-blocker" class="field-label">Biggest Blocker <span class="field-opt">(optional)</span></label>
+                <input
+                  type="text"
+                  id="intake-blocker"
+                  name="blocker"
+                  class="text-input"
+                  placeholder="OpenAI strict schema failures, high token spend, or missing prod guardrails"
+                  maxlength="200"
+                  autocomplete="off"
+                  enterkeyhint="done"
+                >
+              </div>
+
+              <p id="intake-status" class="status-line" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <div class="roi-outputs">
+            <section class="panel-card" aria-labelledby="intake-brief-heading">
+              <div class="panel-head">
+                <div>
+                  <h3 id="intake-brief-heading">Pre-Filled Client Intake &amp; Scope Brief</h3>
+                  <p class="panel-sub">Copy locally or open your pre-filled inquiry directly.</p>
+                </div>
+                <span class="copy-wrap">
+                  <button
+                    type="button"
+                    id="btn-copy-intake"
+                    class="btn btn-secondary btn-sm copy-btn"
+                    command="--copy"
+                    commandfor="intake-brief-code"
+                    aria-label="Copy pre-filled client intake and scope brief"
+                  >Copy Intake Brief</button>
+                  <span class="copy-tip" role="status"></span>
+                </span>
+              </div>
+
+              <pre class="code-block intake-brief-block" tabindex="0"><code id="intake-brief-code"></code></pre>
+
+              <div class="intake-actions">
+                <a
+                  id="intake-cta-link"
+                  class="btn btn-primary"
+                  href="https://github.com/randysalars/agentops-kit/issues/new"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >Open Pre-Filled Inquiry</a>
+                <p id="intake-cta-note" class="field-hint">Opens a pre-filled GitHub Issue on agentops-kit (or swap checkout links for Stripe/Contra).</p>
+              </div>
+
+              <p class="formula-note">
+                <strong>PR-Only Delivery &amp; Zero-Training Commercial API Terms:</strong> All code, schema, hook, and CI updates are delivered strictly via Pull Request for your review and merge—never live production database mutations. Commercial AI developer APIs used during analysis operate under <strong>zero-training commercial API terms</strong> (client code and prompts are not used to train public models). Unless a separate Enterprise Zero Data Retention (ZDR) addendum is executed, no contractual ZDR representation is claimed on third-party API logs; exclude regulated PII/PHI and live <code>.env</code> secrets from shared repositories.
+              </p>
+            </section>
+          </div>
+        </div>
+      </section>
     </section>
   </main>
 
