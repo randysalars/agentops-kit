@@ -3,6 +3,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  formatBenchmarkMarkdown,
+  formatBenchmarkText,
+  runBenchmark,
+} from '../src/benchmark.js';
 import { detectRepoProfile } from '../src/detect.js';
 import {
   MAX_OUTPUT_BYTES,
@@ -11,8 +16,13 @@ import {
   generatePolicyJson,
   generateWorkflowYaml,
 } from '../src/generate.js';
+import {
+  checkSuiteHealth,
+  formatHealthMarkdown,
+  formatHealthText,
+} from '../src/health.js';
 
-const VALUE_FLAGS = new Set(['max-usd', 'fail-on', 'tools-file', 'trace-file']);
+const VALUE_FLAGS = new Set(['max-usd', 'fail-on', 'tools-file', 'trace-file', 'dir', 'timeout']);
 const BOOLEAN_FLAGS = new Set([
   'dry-run',
   'force',
@@ -20,6 +30,7 @@ const BOOLEAN_FLAGS = new Set([
   'include-swarmtrace',
   'upload-sarif',
   'json',
+  'markdown',
   'help',
   'version',
 ]);
@@ -94,6 +105,8 @@ function printHelp() {
       'Usage:',
       '  agentops detect [dir] [--json]',
       '  agentops init [dir] [options]',
+      '  agentops benchmark [--dir <folder>] [--json] [--markdown]',
+      '  agentops health [--json] [--markdown] [--timeout <ms>]',
       '  agentops --help | --version',
       '',
       'Init Options:',
@@ -106,7 +119,12 @@ function printHelp() {
       '  --include-mcpcheck         Include mcpcheck-cli gate in workflow',
       '  --include-swarmtrace       Include swarmtrace-cli gate in workflow',
       '  --upload-sarif             Enable security-events: write and SARIF upload step',
+      '',
+      'Benchmark & Health Options:',
+      '  --dir <folder>             Directory of custom MCP JSON manifests to benchmark',
+      '  --timeout <ms>             HTTP request timeout in ms for health checks (default: 10000)',
       '  --json                     Output structured JSON',
+      '  --markdown                 Output GitHub-Flavored Markdown table',
       '  -h, --help                 Show this help message',
       '  -v, --version              Show CLI version',
     ].join('\n'),
@@ -393,7 +411,44 @@ function handleInit(positionals, flags) {
   printStdout(lines.join('\n'));
 }
 
-function main() {
+function handleBenchmark(positionals, flags) {
+  const dir = flags.dir !== undefined ? flags.dir : positionals[1] ?? null;
+  const report = runBenchmark({ dir });
+  if (flags.json) {
+    printStdout(JSON.stringify(report, null, 2));
+  } else if (flags.markdown) {
+    printStdout(formatBenchmarkMarkdown(report));
+  } else {
+    printStdout(formatBenchmarkText(report));
+  }
+}
+
+async function handleHealth(flags) {
+  let timeoutMs = 10000;
+  if (flags.timeout !== undefined) {
+    timeoutMs = Number(flags.timeout);
+    if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) {
+      throw new Error(
+        `Invalid --timeout "${flags.timeout}": expected a positive finite number`,
+      );
+    }
+  }
+
+  const report = await checkSuiteHealth({ timeoutMs });
+  if (flags.json) {
+    printStdout(JSON.stringify(report, null, 2));
+  } else if (flags.markdown) {
+    printStdout(formatHealthMarkdown(report));
+  } else {
+    printStdout(formatHealthText(report));
+  }
+
+  if (!report.ok) {
+    process.exitCode = 1;
+  }
+}
+
+async function main() {
   const { flags, positionals } = parseCliArgs(process.argv.slice(2));
 
   if (flags.version) {
@@ -411,14 +466,16 @@ function main() {
     handleDetect(positionals, flags);
   } else if (command === 'init') {
     handleInit(positionals, flags);
+  } else if (command === 'benchmark') {
+    handleBenchmark(positionals, flags);
+  } else if (command === 'health') {
+    await handleHealth(flags);
   } else {
     throw new Error(`Unknown command "${command}". Run "agentops --help" for usage.`);
   }
 }
 
-try {
-  main();
-} catch (err) {
+main().catch((err) => {
   process.stderr.write(`Error: ${err instanceof Error ? err.message : String(err)}\n`);
   process.exitCode = 1;
-}
+});

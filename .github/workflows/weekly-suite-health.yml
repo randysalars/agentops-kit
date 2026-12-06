@@ -1,0 +1,48 @@
+name: Weekly Suite Health & Live Endpoint Audit
+
+on:
+  schedule:
+    - cron: '0 13 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Audit all 4 live Cloudflare Workers (200, CSP, 404)
+        run: |
+          set -euo pipefail
+          STATUS=0
+          node ./bin/agentops.js health --markdown >> "$GITHUB_STEP_SUMMARY" || STATUS=$?
+          node ./bin/agentops.js health || STATUS=$?
+          exit "$STATUS"
+      - name: Smoke-test public CLI versions via shallow clone across all 4 repositories
+        run: |
+          set -euo pipefail
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Public GitHub CLI Smoke Checks" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Repository | Resolved Version |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| --- | --- |" >> "$GITHUB_STEP_SUMMARY"
+          for entry in "agentops-kit:bin/agentops.js" "mcpcheck-cli:bin/mcpcheck.js" "agentgate-cli:bin/agentgate.js" "swarmtrace-cli:bin/swarmtrace.js"; do
+            repo="${entry%%:*}"
+            bin="${entry##*:}"
+            tmp="/tmp/suite-check-${repo}"
+            rm -rf "$tmp"
+            git -c core.hooksPath=/dev/null clone --quiet --depth 1 "https://github.com/randysalars/${repo}.git" "$tmp"
+            ver="$(node "${tmp}/${bin}" --version | tail -n 1)"
+            echo "${repo}: ${ver}"
+            echo "| \`randysalars/${repo}\` | \`${ver}\` |" >> "$GITHUB_STEP_SUMMARY"
+            rm -rf "$tmp"
+          done
+      - name: Run built-in MCP archetype benchmark summary
+        run: |
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          node ./bin/agentops.js benchmark --markdown >> "$GITHUB_STEP_SUMMARY"

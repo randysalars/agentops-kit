@@ -40,6 +40,7 @@
         </span>
         <a class="nav-link" href="#suite-pillars">3-Pillar Suite</a>
         <a class="nav-link" href="#roi-calculator">ROI Calculator</a>
+        <a class="nav-link" href="#mcp-benchmark">Benchmark</a>
         <a class="nav-link" href="#ci-builder">CI Gate Builder</a>
         <a class="nav-link" href="#services">Services</a>
       </nav>
@@ -327,6 +328,75 @@
             Projected Annual Recoverable Spend = <code>50% × Annual Schema Tax + 70% × Annual Loop/Cache-Bust Waste</code>.
             Actual billed savings depend on prompt cache hit rates and negotiated model pricing.
           </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPRODUCIBLE MCP ARCHETYPE BENCHMARK -->
+    <section id="mcp-benchmark" class="section-block" aria-labelledby="benchmark-heading">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">REPRODUCIBLE MCP ARCHETYPE BENCHMARK · SYNTHETIC REFERENCE SCHEMAS</p>
+          <h2 id="benchmark-heading">Reproducible MCP Archetype Benchmark (Synthetic Reference Schemas — 20 turns/session)</h2>
+          <p class="section-sub">
+            Deterministic <code>mcpcheck</code> compatibility, context token-tax, and auto-fix score lift across 8 synthetic MCP server archetypes. All costs assume 20 turns per session across 1,000 sessions (20,000 turns) using published input token list rates.
+          </p>
+        </div>
+      </div>
+
+      <div class="panel-card benchmark-panel">
+        <div class="benchmark-toolbar">
+          <div class="filter-chips" role="group" aria-label="Filter MCP benchmark archetypes">
+            <button type="button" class="chip-btn" data-filter="all" aria-pressed="true">All (8)</button>
+            <button type="button" class="chip-btn" data-filter="fails-openai" aria-pressed="false">Fails OpenAI</button>
+            <button type="button" class="chip-btn" data-filter="fails-gemini" aria-pressed="false">Fails Gemini</button>
+            <button type="button" class="chip-btn" data-filter="ready-all" aria-pressed="false">3-Model Ready</button>
+          </div>
+
+          <div class="benchmark-rate-control">
+            <label for="benchmark-model" class="field-label">1k-Session Rate</label>
+            <select id="benchmark-model" class="select-input">
+              <option value="15">Claude Opus 4 ($15/1M)</option>
+              <option value="3" selected>Claude Sonnet 4 ($3/1M)</option>
+              <option value="0.15">Gemini 2.5 Flash ($0.15/1M)</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="benchmark-status" class="benchmark-status" role="status" aria-live="polite"></p>
+
+        <div tabindex="0" role="region" aria-labelledby="benchmark-table-caption" class="benchmark-table-wrap">
+          <table class="benchmark-table">
+            <caption id="benchmark-table-caption" class="visually-hidden">
+              Reproducible MCP Archetype Benchmark across 8 synthetic reference schemas (20 turns per session)
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Archetype &amp; Category</th>
+                <th scope="col" class="num-col">Tools</th>
+                <th scope="col" class="num-col">Tokens / Turn</th>
+                <th scope="col" class="num-col">1k-Session Tax</th>
+                <th scope="col">Claude</th>
+                <th scope="col">OpenAI Strict</th>
+                <th scope="col">Gemini</th>
+                <th scope="col">Score -&gt; After <code>mcpcheck fix</code></th>
+              </tr>
+            </thead>
+            <tbody id="benchmark-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="benchmark-footer">
+          <p class="field-hint">
+            Synthetic reference manifests modeled after common MCP server patterns; run against your own local manifests with zero uploads:
+          </p>
+          <div class="cmd-strip">
+            <code id="cmd-benchmark" class="cmd-inline">npx git+https://github.com/randysalars/agentops-kit.git benchmark --dir ./mcp-manifests --markdown</code>
+            <span class="copy-wrap">
+              <button type="button" class="btn btn-ghost btn-sm copy-btn" command="--copy" commandfor="cmd-benchmark" aria-label="Copy AgentOps Kit benchmark CLI command">Copy</button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
         </div>
       </div>
     </section>

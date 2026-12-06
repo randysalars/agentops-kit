@@ -19,6 +19,123 @@
     '0.15': 'Gemini 2.5 Flash',
   };
 
+  const BENCHMARK_TURNS_PER_1K_SESSIONS = 20_000;
+  const BENCHMARK_MODEL_NAMES = {
+    '15': 'Claude Opus 4 ($15/1M)',
+    '3': 'Claude Sonnet 4 ($3/1M)',
+    '0.15': 'Gemini 2.5 Flash ($0.15/1M)',
+  };
+
+  // Exact reproducible MCP archetype benchmark results matching `agentops benchmark --json` (20 turns/session)
+  const BENCHMARK_ARCHETYPES = [
+    {
+      id: 'cloud-infra-ops',
+      category: 'infrastructure',
+      tools: 2,
+      tokensPerTurn: 273,
+      claude: false,
+      openaiStrict: false,
+      gemini: false,
+      initialScore: 22,
+      initialGrade: 'F',
+      fixedScore: 100,
+      fixedGrade: 'A',
+    },
+    {
+      id: 'github-repo-tools',
+      category: 'developer-tools',
+      tools: 2,
+      tokensPerTurn: 879,
+      claude: true,
+      openaiStrict: false,
+      gemini: false,
+      initialScore: 44,
+      initialGrade: 'D',
+      fixedScore: 92,
+      fixedGrade: 'A',
+    },
+    {
+      id: 'billing-ledger-api',
+      category: 'finance',
+      tools: 2,
+      tokensPerTurn: 190,
+      claude: true,
+      openaiStrict: false,
+      gemini: false,
+      initialScore: 52,
+      initialGrade: 'D',
+      fixedScore: 100,
+      fixedGrade: 'A',
+    },
+    {
+      id: 'browser-automation',
+      category: 'browser',
+      tools: 2,
+      tokensPerTurn: 270,
+      claude: true,
+      openaiStrict: false,
+      gemini: false,
+      initialScore: 76,
+      initialGrade: 'B',
+      fixedScore: 100,
+      fixedGrade: 'A',
+    },
+    {
+      id: 'sql-query-ops',
+      category: 'database',
+      tools: 2,
+      tokensPerTurn: 199,
+      claude: true,
+      openaiStrict: false,
+      gemini: true,
+      initialScore: 76,
+      initialGrade: 'B',
+      fixedScore: 100,
+      fixedGrade: 'A',
+    },
+    {
+      id: 'issue-tracker-sync',
+      category: 'project-management',
+      tools: 4,
+      tokensPerTurn: 476,
+      claude: true,
+      openaiStrict: true,
+      gemini: true,
+      initialScore: 100,
+      initialGrade: 'A',
+      fixedScore: 100,
+      fixedGrade: 'A',
+    },
+    {
+      id: 'filesystem-scoped',
+      category: 'filesystem',
+      tools: 3,
+      tokensPerTurn: 249,
+      claude: true,
+      openaiStrict: true,
+      gemini: true,
+      initialScore: 100,
+      initialGrade: 'A',
+      fixedScore: 100,
+      fixedGrade: 'A',
+    },
+    {
+      id: 'docs-rag-search',
+      category: 'knowledge-base',
+      tools: 2,
+      tokensPerTurn: 143,
+      claude: true,
+      openaiStrict: true,
+      gemini: true,
+      initialScore: 100,
+      initialGrade: 'A',
+      fixedScore: 100,
+      fixedGrade: 'A',
+    },
+  ];
+
+  let activeBenchmarkFilter = 'all';
+
   const elements = {
     agents: document.getElementById('roi-agents'),
     turns: document.getElementById('roi-turns'),
@@ -62,6 +179,11 @@
 
     workflowCode: document.getElementById('workflow-yaml-code'),
     bootstrapCode: document.getElementById('bootstrap-cli-code'),
+
+    benchmarkModel: document.getElementById('benchmark-model'),
+    benchmarkStatus: document.getElementById('benchmark-status'),
+    benchmarkTbody: document.getElementById('benchmark-tbody'),
+    benchmarkChips: Array.from(document.querySelectorAll('#mcp-benchmark .chip-btn[data-filter]')),
   };
 
   function formatUsd(amount) {
@@ -279,6 +401,98 @@
     return lines.join('\n');
   }
 
+  function createEl(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function gradeBadgeClass(grade) {
+    if (grade === 'A') return 'stage-badge badge-ok';
+    if (grade === 'B') return 'stage-badge badge-info';
+    if (grade === 'C') return 'stage-badge badge-warn';
+    return 'stage-badge badge-crit';
+  }
+
+  function createCompatBadge(passed) {
+    return createEl(
+      'span',
+      passed ? 'stage-badge badge-ok' : 'stage-badge badge-crit',
+      passed ? 'Pass' : 'Fail'
+    );
+  }
+
+  function matchesBenchmarkFilter(row, filterKey) {
+    if (filterKey === 'fails-openai') return !row.openaiStrict;
+    if (filterKey === 'fails-gemini') return !row.gemini;
+    if (filterKey === 'ready-all') return row.claude && row.openaiStrict && row.gemini;
+    return true;
+  }
+
+  function renderBenchmark() {
+    if (!elements.benchmarkTbody || !elements.benchmarkModel) return;
+
+    const rate = clampFloat(elements.benchmarkModel.value, 0.01, 100, 3);
+    const rateLabel = BENCHMARK_MODEL_NAMES[elements.benchmarkModel.value] || `$${rate.toFixed(2)}/1M`;
+    const filtered = BENCHMARK_ARCHETYPES.filter((row) =>
+      matchesBenchmarkFilter(row, activeBenchmarkFilter)
+    );
+
+    const fragment = document.createDocumentFragment();
+    for (const item of filtered) {
+      const tr = document.createElement('tr');
+
+      const th = document.createElement('th');
+      th.setAttribute('scope', 'row');
+      const archWrap = createEl('div', 'archetype-cell');
+      archWrap.append(
+        createEl('span', 'archetype-slug', item.id),
+        createEl('span', 'archetype-cat', item.category)
+      );
+      th.append(archWrap);
+      tr.append(th);
+
+      tr.append(createEl('td', 'num-cell', formatInt(item.tools)));
+      tr.append(createEl('td', 'num-cell', `${formatInt(item.tokensPerTurn)} tok`));
+
+      const taxUsd = ((item.tokensPerTurn * BENCHMARK_TURNS_PER_1K_SESSIONS) / 1_000_000) * rate;
+      tr.append(createEl('td', 'num-cell tax-cell', formatUsd(taxUsd)));
+
+      const tdClaude = document.createElement('td');
+      tdClaude.append(createCompatBadge(item.claude));
+      tr.append(tdClaude);
+
+      const tdOai = document.createElement('td');
+      tdOai.append(createCompatBadge(item.openaiStrict));
+      tr.append(tdOai);
+
+      const tdGem = document.createElement('td');
+      tdGem.append(createCompatBadge(item.gemini));
+      tr.append(tdGem);
+
+      const tdScore = document.createElement('td');
+      const flow = createEl('div', 'score-flow');
+      const arrow = createEl('span', 'score-arrow', '->');
+      arrow.setAttribute('aria-hidden', 'true');
+      flow.append(
+        createEl('span', gradeBadgeClass(item.initialGrade), `${item.initialScore} (${item.initialGrade})`),
+        arrow,
+        createEl('span', gradeBadgeClass(item.fixedGrade), `${item.fixedScore} (${item.fixedGrade})`)
+      );
+      tdScore.append(flow);
+      tr.append(tdScore);
+
+      fragment.append(tr);
+    }
+
+    elements.benchmarkTbody.replaceChildren(fragment);
+
+    if (elements.benchmarkStatus) {
+      elements.benchmarkStatus.textContent = `Showing ${filtered.length} of ${BENCHMARK_ARCHETYPES.length} synthetic archetypes at ${rateLabel} · 20,000 turns / 1k sessions.`;
+    }
+  }
+
   function updateCiBuilder() {
     const failOn = ALLOWED_FAIL_ON.has(elements.ciFailOn.value) ? elements.ciFailOn.value : 'high';
     const maxUsd = clampFloat(elements.ciMaxUsd.value, 0.1, 10000, 5);
@@ -448,6 +662,20 @@
     el.addEventListener('input', updateCiBuilder);
   }
 
+  for (const chip of elements.benchmarkChips) {
+    chip.addEventListener('click', () => {
+      activeBenchmarkFilter = chip.getAttribute('data-filter') || 'all';
+      for (const btn of elements.benchmarkChips) {
+        btn.setAttribute('aria-pressed', btn === chip ? 'true' : 'false');
+      }
+      renderBenchmark();
+    });
+  }
+  if (elements.benchmarkModel) {
+    elements.benchmarkModel.addEventListener('change', renderBenchmark);
+  }
+
   updateRoi();
+  renderBenchmark();
   updateCiBuilder();
 })();

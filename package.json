@@ -1,7 +1,7 @@
 {
   "name": "agentops-kit",
-  "version": "0.1.0",
-  "description": "Unified bootstrap CLI, CI workflow generator, and zero-upload ROI hub for the Agent-Ops open-core suite (mcpcheck-cli, agentgate-cli, swarmtrace-cli).",
+  "version": "0.2.0",
+  "description": "Unified bootstrap CLI, CI workflow generator, MCP benchmark engine, cloud health auditor, and zero-upload ROI hub for the Agent-Ops open-core suite (mcpcheck-cli, agentgate-cli, swarmtrace-cli).",
   "type": "module",
   "license": "MIT",
   "bin": {
@@ -10,6 +10,7 @@
   "files": [
     "bin",
     "src",
+    "data",
     "web",
     "docs",
     "README.md",

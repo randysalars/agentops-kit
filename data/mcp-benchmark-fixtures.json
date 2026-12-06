@@ -1,0 +1,524 @@
+{
+  "schemaVersion": 1,
+  "label": "Reproducible MCP Archetype Benchmark Fixtures (Synthetic Reference Schemas)",
+  "archetypes": [
+    {
+      "id": "filesystem-scoped",
+      "name": "Scoped Filesystem Server",
+      "category": "filesystem",
+      "description": "Synthetic workspace-jailed filesystem MCP server with strict 3-model schemas and compact descriptions.",
+      "tools": [
+        {
+          "name": "read_scoped_file",
+          "description": "Read a UTF-8 file inside the approved workspace root.",
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Relative POSIX path inside workspace."
+              },
+              "maxBytes": {
+                "type": "integer",
+                "description": "Maximum byte slice to return."
+              }
+            },
+            "required": ["path", "maxBytes"]
+          }
+        },
+        {
+          "name": "list_scoped_dir",
+          "description": "List immediate entries in a relative workspace directory.",
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "dir": {
+                "type": "string",
+                "description": "Relative directory path."
+              },
+              "extensions": {
+                "type": "array",
+                "description": "File extension filter list.",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": ["dir", "extensions"]
+          }
+        },
+        {
+          "name": "stat_scoped_entry",
+          "description": "Return size and type metadata for a workspace path.",
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Relative path to inspect."
+              }
+            },
+            "required": ["path"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sql-query-ops",
+      "name": "SQL Query Ops Server",
+      "category": "database",
+      "description": "Synthetic read-only SQL analytics server missing strict object constraints and optional required keys.",
+      "tools": [
+        {
+          "name": "run_readonly_query",
+          "description": "Execute a parameterized read-only SQL SELECT statement against the analytics warehouse.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "sql": {
+                "type": "string",
+                "description": "Parameterized SQL SELECT query."
+              },
+              "limit": {
+                "type": "integer",
+                "description": "Optional row cap (defaults to 100)."
+              },
+              "timeoutMs": {
+                "type": "integer",
+                "description": "Optional query timeout in milliseconds."
+              }
+            },
+            "required": ["sql"]
+          }
+        },
+        {
+          "name": "describe_table_schema",
+          "description": "Inspect columns and index metadata for a warehouse table.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "tableName": {
+                "type": "string",
+                "description": "Fully qualified table identifier."
+              },
+              "includeStats": {
+                "type": "boolean",
+                "description": "Optional flag to include row count estimates."
+              }
+            },
+            "required": ["tableName"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "github-repo-tools",
+      "name": "GitHub Repo Tools Server",
+      "category": "developer-tools",
+      "description": "Synthetic repository automation server with verbose descriptions, union type arrays, and $schema headers.",
+      "tools": [
+        {
+          "name": "list_pull_requests",
+          "description": "Comprehensive repository pull request discovery utility engineered for multi-repository engineering organizations, release managers, triage bots, and automated review orchestrators. Use this tool whenever an autonomous workflow needs to enumerate open, closed, or merged pull requests across a target repository, inspect reviewer assignment queues, filter candidate branches prior to merge train evaluation, correlate pull request numbers with continuous integration status checks, or gather historical merge velocity metrics across sprint boundaries. Note that calling this tool without explicit pagination cursors or state filters may return a large batch of historical pull request records sorted by updated timestamp, which increases downstream summarization latency and context window consumption across multi-turn agent loops. Always prefer passing narrow branch filters, explicit sort directions, and strict page limits when operating inside high-frequency triage loops, CI comment responders, or scheduled release readiness audits. This tool never mutates repository branches, merge state, labels, or review approvals and operates strictly in read-only mode against synthetic fixture metadata. Additional guidance for multi-step orchestration: invoke list_pull_requests once per triage pass rather than polling repeatedly within the same turn, cache pull request numbers locally in step state when iterating through diff summaries, and pass explicit author or base branch constraints whenever analyzing monorepo release branches, hotfix queues, or automated dependency bump cohorts so downstream context budgets stay predictable across long-running twenty-turn coding sessions.",
+          "inputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "owner": {
+                "type": "string",
+                "description": "Synthetic repository owner or organization slug."
+              },
+              "repo": {
+                "type": "string",
+                "description": "Synthetic repository name."
+              },
+              "baseBranch": {
+                "type": ["string", "null"],
+                "description": "Optional base branch filter or null for all branches."
+              },
+              "state": {
+                "type": "string",
+                "enum": ["open", "closed", "all"],
+                "description": "Pull request lifecycle state filter."
+              },
+              "perPage": {
+                "type": ["integer", "null"],
+                "description": "Optional page size limit."
+              }
+            },
+            "required": ["owner", "repo"]
+          }
+        },
+        {
+          "name": "get_pull_request_diff_summary",
+          "description": "Detailed pull request diff metadata inspector designed for automated code review pipelines, risk scoring assistants, and release changelog generators. Invoke this tool after identifying a candidate pull request number to retrieve changed file paths, hunk line deltas, and synthetic review readiness indicators without fetching raw binary blobs. Prefer calling this summary endpoint before downloading full file contents so large generated lockfiles or vendor directories do not exhaust agent context budgets during multi-turn review sessions. Always validate target branch constraints and review status flags before recommending merge operations in downstream CI workflows.",
+          "inputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "owner": {
+                "type": "string",
+                "description": "Synthetic repository owner slug."
+              },
+              "repo": {
+                "type": "string",
+                "description": "Synthetic repository name."
+              },
+              "pullNumber": {
+                "type": "integer",
+                "description": "Numeric pull request identifier."
+              },
+              "pathPrefix": {
+                "type": ["string", "null"],
+                "description": "Optional directory prefix filter."
+              }
+            },
+            "required": ["owner", "repo", "pullNumber"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "browser-automation",
+      "name": "Browser Automation Server",
+      "category": "browser",
+      "description": "Synthetic headless browser controller containing bare arrays without items, const, and oneOf.",
+      "tools": [
+        {
+          "name": "navigate_and_extract",
+          "description": "Navigate to a local sandbox page and extract structured DOM nodes.",
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "url": {
+                "type": "string",
+                "description": "Target local test page URL."
+              },
+              "selectors": {
+                "type": "array",
+                "description": "CSS selectors to capture from the page."
+              },
+              "mode": {
+                "const": "readonly",
+                "type": "string",
+                "description": "Fixed execution mode constant."
+              }
+            },
+            "required": ["url", "selectors", "mode"]
+          }
+        },
+        {
+          "name": "interact_with_element",
+          "description": "Dispatch a click or text input action against a matched DOM target.",
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "target": {
+                "description": "Locator strategy using either CSS selector or accessible label.",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "css": {
+                        "type": "string",
+                        "description": "CSS selector string."
+                      }
+                    },
+                    "required": ["css"]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "description": "Accessible element label."
+                      }
+                    },
+                    "required": ["label"]
+                  }
+                ]
+              }
+            },
+            "required": ["target"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cloud-infra-ops",
+      "name": "Cloud Infra Ops Server",
+      "category": "infrastructure",
+      "description": "Synthetic cluster deployment server with dot-separated tool names and $defs/$ref references.",
+      "tools": [
+        {
+          "name": "k8s.deploy.prod",
+          "description": "Trigger a synthetic rolling workload update using shared deployment specs.",
+          "inputSchema": {
+            "type": "object",
+            "$defs": {
+              "RolloutSpec": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "replicas": {
+                    "type": "integer",
+                    "description": "Desired replica count."
+                  },
+                  "strategy": {
+                    "type": "string",
+                    "description": "Rollout strategy name."
+                  }
+                },
+                "required": ["replicas", "strategy"]
+              }
+            },
+            "additionalProperties": false,
+            "properties": {
+              "namespace": {
+                "type": "string",
+                "description": "Target synthetic namespace."
+              },
+              "rollout": {
+                "$ref": "#/$defs/RolloutSpec"
+              }
+            },
+            "required": ["namespace", "rollout"]
+          }
+        },
+        {
+          "name": "k8s.scale.workload",
+          "description": "Adjust replica count on a synthetic deployment target.",
+          "inputSchema": {
+            "type": "object",
+            "$defs": {
+              "TargetRef": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "Deployment resource name."
+                  }
+                },
+                "required": ["name"]
+              }
+            },
+            "additionalProperties": false,
+            "properties": {
+              "target": {
+                "$ref": "#/$defs/TargetRef"
+              },
+              "replicas": {
+                "type": "integer",
+                "description": "Target replica count."
+              }
+            },
+            "required": ["target", "replicas"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "issue-tracker-sync",
+      "name": "Issue Tracker Sync Server",
+      "category": "project-management",
+      "description": "Synthetic issue tracking server with clean 3-model compliant schemas and moderate token tax.",
+      "tools": [
+        {
+          "name": "search_issues",
+          "description": "Search synthetic project issues by status, label, and text query.",
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "projectKey": {
+                "type": "string",
+                "description": "Short project identifier key."
+              },
+              "status": {
+                "type": "string",
+                "enum": ["todo", "in_progress", "done", "all"],
+                "description": "Issue workflow status filter."
+              },
+              "labels": {
+                "type": "array",
+                "description": "Label tags to match.",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "limit": {
+                "type": "integer",
+                "description": "Maximum results per page."
+              }
+            },
+            "required": ["projectKey", "status", "labels", "limit"]
+          }
+        },
+        {
+          "name": "create_issue",
+          "description": "Create a new synthetic issue item in a tracked project board.",
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "projectKey": {
+                "type": "string",
+                "description": "Short project identifier key."
+              },
+              "title": {
+                "type": "string",
+                "description": "Concise issue summary title."
+              },
+              "priority": {
+                "type": "string",
+                "enum": ["low", "medium", "high", "urgent"],
+                "description": "Triage priority level."
+              },
+              "labels": {
+                "type": "array",
+                "description": "Classification labels.",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": ["projectKey", "title", "priority", "labels"]
+          }
+        },
+        {
+          "name": "update_issue_status",
+          "description": "Transition an existing synthetic issue to a new workflow status.",
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "issueId": {
+                "type": "string",
+                "description": "Synthetic issue ID."
+              },
+              "status": {
+                "type": "string",
+                "enum": ["todo", "in_progress", "done"],
+                "description": "Target workflow state."
+              }
+            },
+            "required": ["issueId", "status"]
+          }
+        },
+        {
+          "name": "add_issue_comment",
+          "description": "Append a structured status comment to an existing synthetic issue.",
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "issueId": {
+                "type": "string",
+                "description": "Synthetic issue ID."
+              },
+              "body": {
+                "type": "string",
+                "description": "Plain-text comment body."
+              }
+            },
+            "required": ["issueId", "body"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "billing-ledger-api",
+      "name": "Billing Ledger API Server",
+      "category": "finance",
+      "description": "Synthetic ledger server missing additionalProperties: false and referencing nonexistent required keys.",
+      "tools": [
+        {
+          "name": "list_ledger_entries",
+          "description": "Query synthetic accounting ledger entries within a reporting window.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "accountCode": {
+                "type": "string",
+                "description": "Synthetic general ledger account code."
+              },
+              "currency": {
+                "type": "string",
+                "description": "ISO 4217 currency code."
+              }
+            },
+            "required": ["accountCode", "currency", "ledgerTenantId"]
+          }
+        },
+        {
+          "name": "create_invoice_draft",
+          "description": "Create a synthetic draft invoice record for billing reconciliation.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "customerRef": {
+                "type": "string",
+                "description": "Synthetic customer reference ID."
+              },
+              "amountCents": {
+                "type": "integer",
+                "description": "Invoice subtotal in minor units."
+              }
+            },
+            "required": ["customerRef", "amountCents", "idempotencyKey"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "docs-rag-search",
+      "name": "Docs RAG Search Server",
+      "category": "knowledge-base",
+      "description": "Synthetic documentation retrieval server with minimal token footprint and 3-model strict compliance.",
+      "tools": [
+        {
+          "name": "search_docs",
+          "description": "Search indexed synthetic docs by query string.",
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "Search query text."
+              },
+              "topK": {
+                "type": "integer",
+                "description": "Maximum passages to return."
+              }
+            },
+            "required": ["query", "topK"]
+          }
+        },
+        {
+          "name": "get_doc_chunk",
+          "description": "Fetch a single documentation chunk by ID.",
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "chunkId": {
+                "type": "string",
+                "description": "Document chunk identifier."
+              }
+            },
+            "required": ["chunkId"]
+          }
+        }
+      ]
+    }
+  ]
+}

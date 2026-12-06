@@ -235,6 +235,10 @@ a:hover {
   border-radius: var(--radius);
 }
 
+.intro-copy {
+  min-width: 0;
+}
+
 .intro-copy h1 {
   margin: 0 0 0.65rem;
   font-size: clamp(1.35rem, 1rem + 1.5vw, 2rem);
@@ -273,17 +277,20 @@ a:hover {
   display: grid;
   gap: 0.6rem;
   align-content: center;
+  min-width: 0;
 }
 
 .fact-item {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  gap: 0.75rem;
+  gap: 0.35rem 0.75rem;
   padding: 0.6rem 0.8rem;
   background: var(--surface-recessed);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
+  min-width: 0;
 }
 
 .fact-item dt {
@@ -297,6 +304,8 @@ a:hover {
   font-weight: 600;
   color: var(--ink);
   text-align: right;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .fact-item code {
@@ -309,6 +318,8 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  min-width: 0;
+  scroll-margin-top: 5.5rem;
 }
 
 .section-header {
@@ -996,6 +1007,177 @@ input[type="range"]:focus-visible {
   min-height: 1.2em;
 }
 
+/* Reproducible MCP Archetype Benchmark */
+.benchmark-panel {
+  gap: 0.9rem;
+}
+
+.benchmark-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.chip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0.38rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-recessed);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.chip-btn:hover {
+  background: var(--surface-hover);
+  color: var(--ink);
+}
+
+.chip-btn[aria-pressed="true"] {
+  background: var(--teal-bg);
+  border-color: rgba(45, 212, 191, 0.55);
+  color: var(--teal);
+}
+
+.benchmark-rate-control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 220px;
+}
+
+.field-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.benchmark-status {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.benchmark-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-recessed);
+  -webkit-overflow-scrolling: touch;
+}
+
+.benchmark-table {
+  width: 100%;
+  min-width: 820px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.83rem;
+  text-align: left;
+}
+
+.benchmark-table thead th {
+  padding: 0.72rem 0.85rem;
+  background: #0A1017;
+  border-bottom: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.benchmark-table thead th code {
+  text-transform: none;
+  color: var(--teal);
+}
+
+.benchmark-table tbody td,
+.benchmark-table tbody th {
+  padding: 0.75rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.benchmark-table tbody tr:last-child td,
+.benchmark-table tbody tr:last-child th {
+  border-bottom: 0;
+}
+
+.benchmark-table tbody tr:hover {
+  background: rgba(22, 32, 46, 0.65);
+}
+
+.archetype-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  font-weight: 400;
+}
+
+.archetype-slug {
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.archetype-cat {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.num-col,
+.num-cell {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tax-cell {
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.score-flow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.score-arrow {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.benchmark-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
 /* Open-Core & Services Pricing Grid */
 .services-grid {
   display: grid;
@@ -1153,6 +1335,15 @@ input[type="range"]:focus-visible {
   .kpi-grid,
   .input-row-2 {
     grid-template-columns: 1fr;
+  }
+
+  .benchmark-toolbar {
+    align-items: stretch;
+  }
+
+  .benchmark-rate-control {
+    width: 100%;
+    min-width: 0;
   }
 }
 
