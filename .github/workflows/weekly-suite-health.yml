@@ -16,13 +16,25 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Audit all 4 live Cloudflare Workers (200, CSP, 404)
+      - name: Audit all 5 live Cloudflare Workers (200, CSP, 404)
         run: |
           set -euo pipefail
           STATUS=0
           node ./bin/agentops.js health --markdown >> "$GITHUB_STEP_SUMMARY" || STATUS=$?
           node ./bin/agentops.js health || STATUS=$?
           exit "$STATUS"
+      - name: Verify agentgate-relay live API health and fail-closed auth
+        run: |
+          set -euo pipefail
+          HEALTH_CODE="$(curl -sS -o /tmp/relay-health.json -w '%{http_code}' https://agentgate-relay.randy-232.workers.dev/health)"
+          APPROVALS_CODE="$(curl -sS -o /tmp/relay-approvals.json -w '%{http_code}' https://agentgate-relay.randy-232.workers.dev/v1/approvals)"
+          echo "agentgate-relay /health=${HEALTH_CODE}, /v1/approvals=${APPROVALS_CODE}"
+          [ "$HEALTH_CODE" = "200" ]
+          [ "$APPROVALS_CODE" = "503" ]
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "### AgentGate Relay Edge API Check" >> "$GITHUB_STEP_SUMMARY"
+          echo "- \`GET /health\`: HTTP \`${HEALTH_CODE}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- \`GET /v1/approvals\` (unconfigured fail-closed): HTTP \`${APPROVALS_CODE}\`" >> "$GITHUB_STEP_SUMMARY"
       - name: Smoke-test public CLI versions via shallow clone across all 4 repositories
         run: |
           set -euo pipefail

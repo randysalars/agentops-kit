@@ -1,12 +1,13 @@
 # Agent-Ops Suite Distribution & Commercial Launch Kit
 
-Ready-to-edit distribution drafts and B2B monetization structure for the three-pillar open-core Agent-Ops suite (`mcpcheck-cli`, `agentgate-cli`, `swarmtrace-cli`, and `agentops-kit`). All technical claims below are verified against executed test suites and live Cloudflare Workers deployments.
+Ready-to-edit distribution drafts and B2B monetization structure for the five-repo open-core Agent-Ops suite (`mcpcheck-cli`, `agentgate-cli`, `agentgate-relay`, `swarmtrace-cli`, and `agentops-kit`). All technical claims below are verified against executed test suites and live Cloudflare Workers deployments.
 
 ## 1. Unified Suite Positioning
 
 - **Hub:** `https://agentops-kit.randy-232.workers.dev` (`randysalars/agentops-kit`)
 - **Stage 1 (Pre-Ship):** `mcpcheck-cli` (`https://mcpcheck-audit.randy-232.workers.dev`) validates MCP tool schemas across Claude, OpenAI Strict Mode, and Gemini, calculates per-turn and 1,000-session context token tax, auto-fixes schema incompatibilities, and probes live stdio/HTTP MCP servers.
 - **Stage 2 (Runtime):** `agentgate-cli` (`https://agentgate-audit.randy-232.workers.dev`) audits `.mcp.json` / agent configs offline, blocks destructive shell/SQL/cloud commands outside the LLM context window, enforces atomic reserve-before-act USD and loop circuit breakers, locks MCP tool schemas with SHA-256, and provides a single-use Human-in-the-Loop approval queue.
+- **Stage 2b (Hosted Edge Relay):** `agentgate-relay` (`https://agentgate-relay.randy-232.workers.dev`, `randysalars/agentgate-relay`) routes blocked `agentgate proxy` calls into Slack Block Kit interactive approvals on Cloudflare Workers with fail-closed Bearer auth, HMAC-SHA256 + 300-second replay protection, server-signed action MACs, single-use parameter-bound tickets, and a hash-chained JSONL ledger.
 - **Stage 3 (Post-Run):** `swarmtrace-cli` (`https://swarmtrace-audit.randy-232.workers.dev`) parses Claude Code, Codex, and OpenTelemetry GenAI traces offline, renders token-cost flamegraphs, classifies 6 UC Berkeley MAST failure modes, diffs A/B trajectories, and outputs JUnit XML CI evals.
 
 ## 2. Show HN Launch Drafts (Value-First, Zero Hype)
@@ -43,15 +44,15 @@ Target B2B teams running autonomous coding agents, internal MCP servers, or mult
    - `swarmtrace` baseline cost/cache-hit audit + automated CI regression evals.
 2. **Monthly Agent-Ops Care Retainer ($450/mo):**
    - Nightly MCP schema drift & rug-pull monitoring, model-upgrade A/B trajectory evals, and monthly token-waste optimization reports.
-3. **Planned Hosted Team Tier ($49/mo Team, $199/mo Org):**
-   - Slack/Linear Human-in-the-Loop approval relay for `agentgate proxy`, shared org policy bundles, and immutable hosted compliance audit ledgers (requires Stripe billing, email auth, and legal terms review prior to launch).
+3. **Hosted AgentGate Relay ($49/mo Team, $199/mo Org — or $0 MIT Self-Hosted):**
+   - Live Cloudflare Workers Slack Human-in-the-Loop approval relay (`https://agentgate-relay.randy-232.workers.dev`) for `agentgate proxy`, with multi-tenant KV isolation, HMAC-SHA256 + 300-second replay protection, and tamper-evident JSONL compliance ledgers.
 
 ## 4. Autonomous Multi-Repo Maintenance Runbook
 
-Run checks across all four repositories before cutting any release:
+Run checks across all five repositories before cutting any release:
 
 ```bash
-for repo in mcpcheck-cli agentgate-cli swarmtrace-cli agentops-kit; do
+for repo in mcpcheck-cli agentgate-cli agentgate-relay swarmtrace-cli agentops-kit; do
   echo "=== $repo ==="
   (cd "/home/rsalars/Work/$repo" && npm run check)
 done
