@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentOps Kit — Zero-Upload Agent-Ops Suite Hub, ROI Calculator &amp; CI Gate Builder</title>
+  <meta name="description" content="Unified zero-upload Agent-Ops suite hub connecting MCPCheck, AgentGate, and SwarmTrace with an interactive swarm token-waste ROI calculator and GitHub Actions CI gate builder.">
+  <meta name="theme-color" content="#090E14">
+  <meta property="og:title" content="AgentOps Kit — Zero-Upload Agent-Ops Suite Hub">
+  <meta property="og:description" content="Audit MCP schemas, enforce runtime firewalls, calculate swarm token waste, and generate unified GitHub Actions gates locally.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AgentOps Kit">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23090E14' stroke='%232DD4BF' stroke-width='2'/%3E%3Cpath d='M8 10h16M8 16h11M8 22h16' stroke='%232DD4BF' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='16' r='2.5' fill='%23F59E0B'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to suite hub</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+            <rect x="3" y="4" width="7" height="16" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="13" y="4" width="8" height="7" rx="1.5" stroke="#F59E0B" stroke-width="1.8"/>
+            <rect x="13" y="13" width="8" height="7" rx="1.5" stroke="#60A5FA" stroke-width="1.8"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">agentops-kit</span>
+          <span class="brand-subtitle">Zero-Upload Unified Agent-Ops Suite Hub</span>
+        </span>
+      </a>
+
+      <nav aria-label="Suite navigation and security status" class="header-nav">
+        <span class="guarantee-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>CSP: connect-src 'none'</span>
+        </span>
+        <a class="nav-link" href="#suite-pillars">3-Pillar Suite</a>
+        <a class="nav-link" href="#roi-calculator">ROI Calculator</a>
+        <a class="nav-link" href="#ci-builder">CI Gate Builder</a>
+        <a class="nav-link" href="#services">Services</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-layout">
+    <!-- HERO -->
+    <section class="intro-banner" aria-labelledby="hero-title">
+      <div class="intro-copy">
+        <p class="eyebrow">ZERO-UPLOAD SUITE HUB · PURE NODE.JS (&gt;=20) + CLIENT-SIDE WEB</p>
+        <h1 id="hero-title">Ship safer MCP servers, cap runaway agent spend, and eliminate trace waste without uploading a single secret.</h1>
+        <p class="intro-desc">
+          <code>agentops-kit</code> unifies three MIT-licensed, zero-dependency CLIs and offline browser workbenches covering the full agent lifecycle:
+          <strong>Pre-Ship</strong> schema compatibility, <strong>Runtime</strong> command and budget firewalls, and <strong>Post-Run</strong> trace forensics.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#ci-builder">Build Unified CI Gate</a>
+          <a class="btn btn-secondary" href="#roi-calculator">Estimate Swarm ROI</a>
+          <a class="btn btn-ghost" href="https://github.com/randysalars/agentops-kit" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+        </div>
+      </div>
+
+      <dl class="intro-facts">
+        <div class="fact-item">
+          <dt>Network Isolation</dt>
+          <dd><code>connect-src 'none'</code></dd>
+        </div>
+        <div class="fact-item">
+          <dt>Runtime Footprint</dt>
+          <dd><code>0</code> external npm deps</dd>
+        </div>
+        <div class="fact-item">
+          <dt>One-Line Bootstrap</dt>
+          <dd><code>npx git+https://github.com/randysalars/agentops-kit.git init</code></dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- 3-PILLAR SUITE ARCHITECTURE STRIP -->
+    <section id="suite-pillars" class="section-block" aria-labelledby="pillars-heading">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">3-PILLAR ARCHITECTURE · PRE-SHIP TO POST-RUN</p>
+          <h2 id="pillars-heading">Three open-core gates across the autonomous agent lifecycle</h2>
+          <p class="section-sub">
+            Run every analyzer locally in Node.js CI or inside its dedicated zero-upload browser workbench. No telemetry, no SaaS proxies, no credentials leaving your environment.
+          </p>
+        </div>
+      </div>
+
+      <div class="lifecycle-strip" aria-label="Agent-Ops lifecycle sequence">
+        <div class="lifecycle-step">
+          <span class="lifecycle-stage tone-teal">01 · PRE-SHIP</span>
+          <span>Schema &amp; Token Tax</span>
+          <span class="lifecycle-arrow" aria-hidden="true">-&gt;</span>
+        </div>
+        <div class="lifecycle-step">
+          <span class="lifecycle-stage tone-amber">02 · RUNTIME</span>
+          <span>Firewall &amp; Budget Guard</span>
+          <span class="lifecycle-arrow" aria-hidden="true">-&gt;</span>
+        </div>
+        <div class="lifecycle-step">
+          <span class="lifecycle-stage tone-blue">03 · POST-RUN</span>
+          <span>Flamegraph &amp; MAST Evals</span>
+          <span class="lifecycle-arrow" aria-hidden="true">[CI]</span>
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="pillar-card" aria-labelledby="pillar-mcpcheck">
+          <div class="pillar-top">
+            <div class="pillar-title-wrap">
+              <span class="pillar-index tone-teal">01 · Pre-Ship</span>
+              <h3 id="pillar-mcpcheck">MCPCheck</h3>
+            </div>
+            <span class="stage-badge badge-ok">Schema Gate</span>
+          </div>
+          <p class="pillar-desc">
+            Validate MCP <code>tools/list</code> contracts before agents ever load them, catching provider-breaking JSON Schema quirks and oversized tool prompts.
+          </p>
+          <ul class="pillar-features">
+            <li>Claude, OpenAI Strict Mode, and Gemini schema compatibility matrix</li>
+            <li>Per-turn and 1,000-session context token-tax estimator</li>
+            <li>Deterministic schema auto-fixer and SHA-256 lockfile exporter</li>
+            <li>Live stdio and HTTP MCP server capability prober</li>
+          </ul>
+          <div class="cmd-strip">
+            <code id="cmd-mcpcheck" class="cmd-inline">npx git+https://github.com/randysalars/mcpcheck-cli.git check mcp/tools.json</code>
+            <span class="copy-wrap">
+              <button type="button" class="btn btn-ghost btn-sm copy-btn" command="--copy" commandfor="cmd-mcpcheck" aria-label="Copy MCPCheck CLI command">Copy</button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+          <div class="pillar-actions">
+            <a class="btn btn-primary btn-sm" href="https://mcpcheck-audit.randy-232.workers.dev" target="_blank" rel="noopener noreferrer">Open Live Workbench</a>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/randysalars/mcpcheck-cli" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+          </div>
+        </article>
+
+        <article class="pillar-card" aria-labelledby="pillar-agentgate">
+          <div class="pillar-top">
+            <div class="pillar-title-wrap">
+              <span class="pillar-index tone-amber">02 · Runtime</span>
+              <h3 id="pillar-agentgate">AgentGate</h3>
+            </div>
+            <span class="stage-badge badge-warn">Firewall</span>
+          </div>
+          <p class="pillar-desc">
+            Enforce hard security boundaries outside the LLM context window with offline config auditing, destructive command blocking, and atomic spend caps.
+          </p>
+          <ul class="pillar-features">
+            <li>Offline <code>.mcp.json</code>, Claude, Cursor, and workflow secret auditor (SARIF 2.1.0)</li>
+            <li>Destructive shell, SQL, and cloud command firewall</li>
+            <li>Reserve-before-act USD budget and loop circuit breaker</li>
+            <li>SHA-256 tool lockfile guard and single-use HITL approval queue</li>
+          </ul>
+          <div class="cmd-strip">
+            <code id="cmd-agentgate" class="cmd-inline">npx git+https://github.com/randysalars/agentgate-cli.git audit . --fail-on high</code>
+            <span class="copy-wrap">
+              <button type="button" class="btn btn-ghost btn-sm copy-btn" command="--copy" commandfor="cmd-agentgate" aria-label="Copy AgentGate CLI command">Copy</button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+          <div class="pillar-actions">
+            <a class="btn btn-primary btn-sm" href="https://agentgate-audit.randy-232.workers.dev" target="_blank" rel="noopener noreferrer">Open Live Workbench</a>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/randysalars/agentgate-cli" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+          </div>
+        </article>
+
+        <article class="pillar-card" aria-labelledby="pillar-swarmtrace">
+          <div class="pillar-top">
+            <div class="pillar-title-wrap">
+              <span class="pillar-index tone-blue">03 · Post-Run</span>
+              <h3 id="pillar-swarmtrace">SwarmTrace</h3>
+            </div>
+            <span class="stage-badge badge-info">Forensics</span>
+          </div>
+          <p class="pillar-desc">
+            Inspect raw agent trajectories in browser memory to uncover retry loops, prompt-cache busts, and model-upgrade regressions before merging.
+          </p>
+          <ul class="pillar-features">
+            <li>Offline Claude Code, Codex, and OpenTelemetry GenAI cost flamegraph</li>
+            <li>6-rule UC Berkeley MAST failure classifier (loops, thrash, cache busts)</li>
+            <li>A/B trajectory diff across baseline and candidate agent runs</li>
+            <li>Deterministic CI eval runner with JUnit XML and policy export</li>
+          </ul>
+          <div class="cmd-strip">
+            <code id="cmd-swarmtrace" class="cmd-inline">npx git+https://github.com/randysalars/swarmtrace-cli.git analyze trace.jsonl</code>
+            <span class="copy-wrap">
+              <button type="button" class="btn btn-ghost btn-sm copy-btn" command="--copy" commandfor="cmd-swarmtrace" aria-label="Copy SwarmTrace CLI command">Copy</button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+          <div class="pillar-actions">
+            <a class="btn btn-primary btn-sm" href="https://swarmtrace-audit.randy-232.workers.dev" target="_blank" rel="noopener noreferrer">Open Live Workbench</a>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/randysalars/swarmtrace-cli" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SWARM ROI CALCULATOR -->
+    <section id="roi-calculator" class="section-block" aria-labelledby="roi-heading">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">TRANSPARENT FORMULA ESTIMATE · 100% CLIENT-SIDE</p>
+          <h2 id="roi-heading">Swarm Token-Waste &amp; Risk ROI Calculator</h2>
+          <p class="section-sub">
+            Model your team's recurring MCP schema context tax and loop or cache-bust spend across a 22-workday month. All math runs locally with explicit assumptions.
+          </p>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <section class="panel-card" aria-labelledby="roi-inputs-heading">
+          <div class="panel-head">
+            <div>
+              <h3 id="roi-inputs-heading">Team &amp; Workload Parameters</h3>
+              <p class="panel-sub">Adjust sliders or pick a team preset to update projections live.</p>
+            </div>
+            <div class="preset-row" aria-label="Quick team size presets">
+              <button type="button" class="btn btn-ghost btn-sm" id="preset-solo">Solo (1)</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="preset-team">Team (5)</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="preset-org">Org (25)</button>
+            </div>
+          </div>
+
+          <div class="form-stack">
+            <div class="control-item">
+              <div class="control-label-row">
+                <label for="roi-agents">Active AI Coding Agents / Developers</label>
+                <output id="roi-agents-val" class="control-val" for="roi-agents">5 agents</output>
+              </div>
+              <input type="range" id="roi-agents" min="1" max="100" step="1" value="5">
+              <p class="field-hint">Concurrent engineers or CI coding workers running agent sessions (1 to 100).</p>
+            </div>
+
+            <div class="control-item">
+              <div class="control-label-row">
+                <label for="roi-turns">Agent Turns per Agent per Workday</label>
+                <output id="roi-turns-val" class="control-val" for="roi-turns">80 turns/day</output>
+              </div>
+              <input type="range" id="roi-turns" min="10" max="400" step="5" value="80">
+              <p class="field-hint">Tool-calling and reasoning round trips per workday (22 workdays/month).</p>
+            </div>
+
+            <div class="control-item">
+              <div class="control-label-row">
+                <label for="roi-tools">Average Loaded MCP Tools per Session</label>
+                <output id="roi-tools-val" class="control-val" for="roi-tools">25 tools (~6,500 tok/turn)</output>
+              </div>
+              <input type="range" id="roi-tools" min="5" max="80" step="1" value="25">
+              <p class="field-hint">Estimated at ~260 schema tokens per tool definition sent on every turn.</p>
+            </div>
+
+            <div class="control-item">
+              <div class="control-label-row">
+                <label for="roi-model">Primary Model Tier (Input Token List Rate)</label>
+                <span id="roi-model-val" class="control-val">$3.00 / 1M</span>
+              </div>
+              <select id="roi-model" class="select-input">
+                <option value="15">Claude Opus 4 — $15/1M</option>
+                <option value="3" selected>Claude Sonnet 4 — $3/1M</option>
+                <option value="1.25">GPT-5 — $1.25/1M</option>
+                <option value="0.15">Gemini 2.5 Flash — $0.15/1M</option>
+              </select>
+            </div>
+
+            <div class="control-item">
+              <div class="control-label-row">
+                <label for="roi-waste">Estimated Loop / Cache-Bust Waste Share</label>
+                <output id="roi-waste-val" class="control-val" for="roi-waste">25%</output>
+              </div>
+              <input type="range" id="roi-waste" min="5" max="60" step="1" value="25">
+              <p class="field-hint">Share of turn token spend lost to repeated tool loops, error thrashing, or cache invalidation.</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="roi-outputs" aria-live="polite">
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <p class="kpi-label">MCP Schema Context Tax</p>
+              <p id="out-schema-monthly" class="kpi-value tone-amber">$171.60 / mo</p>
+              <p id="out-schema-annual" class="kpi-sub">$2,059.20 / yr · 57.2M tok/mo</p>
+            </article>
+
+            <article class="kpi-card">
+              <p class="kpi-label">Loop &amp; Cache-Bust Waste</p>
+              <p id="out-waste-monthly" class="kpi-value tone-coral">$141.90 / mo</p>
+              <p id="out-waste-annual" class="kpi-sub">$1,702.80 / yr across 8,800 turns/mo</p>
+            </article>
+
+            <article class="kpi-card kpi-highlight">
+              <p class="kpi-label">Projected Annual Recoverable Spend (Transparent Formula Estimate)</p>
+              <p id="out-recoverable-annual" class="kpi-value tone-teal">$2,221.56 / yr</p>
+              <p id="out-recoverable-detail" class="kpi-sub">
+                $185.13 / mo · Assumes 50% MCP schema trim + 70% loop/cache-bust elimination
+              </p>
+            </article>
+          </div>
+
+          <section class="meter-card" aria-labelledby="meter-heading">
+            <div class="panel-head">
+              <h3 id="meter-heading">Monthly Spend Breakdown</h3>
+              <span id="out-gross-monthly" class="control-val">$567.60 / mo baseline</span>
+            </div>
+            <div class="meter-track" aria-hidden="true">
+              <div id="bar-schema" class="meter-seg seg-schema"></div>
+              <div id="bar-loop" class="meter-seg seg-loop"></div>
+              <div id="bar-keep" class="meter-seg seg-keep"></div>
+            </div>
+            <div class="meter-legend">
+              <span class="legend-item"><span class="swatch seg-schema"></span><span id="leg-schema">Schema Tax (30%)</span></span>
+              <span class="legend-item"><span class="swatch seg-loop"></span><span id="leg-loop">Loop / Cache Waste (25%)</span></span>
+              <span class="legend-item"><span class="swatch seg-keep"></span><span id="leg-keep">Productive Workload (45%)</span></span>
+            </div>
+          </section>
+
+          <p class="formula-note">
+            <strong>Transparent Formula Disclosure:</strong> Monthly turns = <code>Agents × Turns/day × 22</code>.
+            Schema Context Tax = <code>Monthly turns × (Tools × 260 tokens) × Rate</code>.
+            Loop / Cache-Bust Waste = <code>Waste% × Monthly turns × (Schema tokens + 15,000 avg prompt/output tokens) × Rate</code>.
+            Projected Annual Recoverable Spend = <code>50% × Annual Schema Tax + 70% × Annual Loop/Cache-Bust Waste</code>.
+            Actual billed savings depend on prompt cache hit rates and negotiated model pricing.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE UNIFIED CI GATE WORKFLOW BUILDER -->
+    <section id="ci-builder" class="section-block" aria-labelledby="ci-heading">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">GITHUB ACTIONS COMPOSITE PIPELINE · DETERMINISTIC OUTPUT</p>
+          <h2 id="ci-heading">Unified CI Gate Workflow Builder</h2>
+          <p class="section-sub">
+            Select your active suite gates and repository paths to generate a ready-to-commit <code>.github/workflows/agent-ops-gate.yml</code> and matching CLI bootstrap command.
+          </p>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <section class="panel-card" aria-labelledby="ci-config-heading">
+          <div class="panel-head">
+            <div>
+              <h3 id="ci-config-heading">Gate Selection &amp; Inputs</h3>
+              <p class="panel-sub">Path inputs are sanitized automatically before rendering YAML or CLI commands.</p>
+            </div>
+          </div>
+
+          <div class="form-stack">
+            <div class="checkbox-stack" role="group" aria-label="Suite CI Gates">
+              <label class="checkbox-row" for="gate-agentgate">
+                <input type="checkbox" id="gate-agentgate" checked>
+                <span class="checkbox-copy">
+                  <span class="checkbox-title">AgentGate Config &amp; Secret Audit (v0.2.0)</span>
+                  <span class="checkbox-meta">Scans MCP configs, agent permissions, and workflows with SARIF &amp; step summary.</span>
+                </span>
+              </label>
+
+              <label class="checkbox-row" for="gate-mcpcheck">
+                <input type="checkbox" id="gate-mcpcheck" checked>
+                <span class="checkbox-copy">
+                  <span class="checkbox-title">MCPCheck 3-Model Schema Gate (v0.1.0)</span>
+                  <span class="checkbox-meta">Validates tool schemas for Claude, OpenAI Strict, and Gemini compatibility.</span>
+                </span>
+              </label>
+
+              <label class="checkbox-row" for="gate-swarmtrace">
+                <input type="checkbox" id="gate-swarmtrace" checked>
+                <span class="checkbox-copy">
+                  <span class="checkbox-title">SwarmTrace CI Eval Gate (v0.1.0)</span>
+                  <span class="checkbox-meta">Enforces trajectory efficiency rules, MAST failure checks, and JUnit XML output.</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="input-row-2">
+              <div class="control-item">
+                <label for="ci-fail-on" class="field-label">Fail-On Severity</label>
+                <select id="ci-fail-on" class="select-input">
+                  <option value="critical">critical</option>
+                  <option value="high" selected>high</option>
+                  <option value="medium">medium</option>
+                </select>
+              </div>
+
+              <div class="control-item">
+                <label for="ci-max-usd" class="field-label">Max Session USD</label>
+                <input type="number" id="ci-max-usd" class="text-input mono" min="0.10" max="10000" step="0.50" value="5.00">
+              </div>
+            </div>
+
+            <div class="control-item">
+              <label for="ci-tools-path" class="field-label">Tools Manifest Path</label>
+              <input type="text" id="ci-tools-path" class="text-input mono" value="mcp/tools.json" maxlength="140" autocomplete="off" spellcheck="false">
+            </div>
+
+            <div class="control-item">
+              <label for="ci-trace-path" class="field-label">Trace Fixture Path</label>
+              <input type="text" id="ci-trace-path" class="text-input mono" value="artifacts/agent-trace.jsonl" maxlength="140" autocomplete="off" spellcheck="false">
+            </div>
+
+            <p id="ci-status" class="status-line" role="status" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <div class="roi-outputs">
+          <section class="panel-card" aria-labelledby="workflow-preview-heading">
+            <div class="panel-head">
+              <div>
+                <h3 id="workflow-preview-heading">.github/workflows/agent-ops-gate.yml</h3>
+                <p class="panel-sub">Commit directly or scaffold via the one-line bootstrap CLI below.</p>
+              </div>
+              <span class="copy-wrap">
+                <button type="button" id="btn-copy-workflow" class="btn btn-primary btn-sm copy-btn" command="--copy" commandfor="workflow-yaml-code" aria-label="Copy agent-ops-gate.yml workflow">Copy Workflow YAML</button>
+                <span class="copy-tip" role="status"></span>
+              </span>
+            </div>
+            <pre class="code-block" tabindex="0"><code id="workflow-yaml-code"></code></pre>
+          </section>
+
+          <section class="panel-card" aria-labelledby="bootstrap-cmd-heading">
+            <div class="panel-head">
+              <div>
+                <h3 id="bootstrap-cmd-heading">One-Line Bootstrap Command</h3>
+                <p class="panel-sub">Generates workflow, <code>agentgate.policy.json</code>, and <code>swarmtrace.eval.json</code> in one pass.</p>
+              </div>
+            </div>
+            <div class="cmd-strip">
+              <code id="bootstrap-cli-code" class="cmd-inline"></code>
+              <span class="copy-wrap">
+                <button type="button" id="btn-copy-bootstrap" class="btn btn-secondary btn-sm copy-btn" command="--copy" commandfor="bootstrap-cli-code" aria-label="Copy one-line bootstrap command">Copy Command</button>
+                <span class="copy-tip" role="status"></span>
+              </span>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPEN-CORE & COMMERCIAL HARDENING SERVICES -->
+    <section id="services" class="section-block" aria-labelledby="services-heading">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">OPEN-CORE MIT SUITE + COMMERCIAL ENGINEERING SERVICES</p>
+          <h2 id="services-heading">Self-serve open source today, or fixed-scope hardening for production teams</h2>
+          <p class="section-sub">
+            Every core CLI, GitHub Action, and zero-upload browser workbench is permanently MIT-licensed. Commercial sprints and retainers support teams needing hands-on schema cleanup, lockfiles, and CI eval rollout.
+          </p>
+        </div>
+      </div>
+
+      <div class="services-grid">
+        <article class="tier-card" aria-labelledby="tier-oss">
+          <div class="tier-head">
+            <span class="stage-badge badge-ok">Self-Serve</span>
+            <h3 id="tier-oss">Open-Core MIT Suite</h3>
+            <p class="tier-price">$0 <span class="tier-cadence">· Live Today</span></p>
+          </div>
+          <p class="tier-desc">
+            Full source code, zero-dependency Node.js CLIs, composite GitHub Actions, and zero-upload Cloudflare Workers workbenches.
+          </p>
+          <ul class="tier-list">
+            <li><code>mcpcheck-cli</code>, <code>agentgate-cli</code>, <code>swarmtrace-cli</code> &amp; <code>agentops-kit</code></li>
+            <li>Offline browser workbenches enforced by <code>connect-src 'none'</code></li>
+            <li>SARIF 2.1.0, JUnit XML, HTML reports &amp; SHA-256 tool lockfiles</li>
+            <li>MIT license with zero telemetry or usage gates</li>
+          </ul>
+          <div class="tier-cta">
+            <a class="btn btn-secondary" href="https://github.com/randysalars/agentops-kit" target="_blank" rel="noopener noreferrer">Browse GitHub Repositories</a>
+          </div>
+        </article>
+
+        <article class="tier-card tier-featured" aria-labelledby="tier-sprint">
+          <div class="tier-head">
+            <span class="stage-badge badge-warn">Fixed Scope · 3–5 Days</span>
+            <h3 id="tier-sprint">AI Agent &amp; MCP Hardening Sprint</h3>
+            <p class="tier-price">$1,500 <span class="tier-cadence">· Fixed Scope</span></p>
+          </div>
+          <p class="tier-desc">
+            Hands-on implementation to normalize your MCP tool definitions, lock down agent execution boundaries, and baseline token waste.
+          </p>
+          <ul class="tier-list">
+            <li>Full <code>mcpcheck</code> 3-model schema normalization &amp; token-tax reduction</li>
+            <li><code>agentgate</code> CI gate, SHA-256 lockfiles &amp; <code>PreToolUse</code> firewall hooks</li>
+            <li>Isolated dev/prod credential boundary review</li>
+            <li><code>swarmtrace</code> baseline cost/cache audit + CI regression evals</li>
+          </ul>
+          <div class="tier-cta">
+            <a class="btn btn-primary" href="https://github.com/randysalars/agentops-kit/issues/new?title=Hardening+Sprint+Inquiry" target="_blank" rel="noopener noreferrer">Request Hardening Sprint</a>
+          </div>
+        </article>
+
+        <article class="tier-card" aria-labelledby="tier-retainer">
+          <div class="tier-head">
+            <span class="stage-badge badge-info">Ongoing Ops</span>
+            <h3 id="tier-retainer">Monthly Agent-Ops Care Retainer</h3>
+            <p class="tier-price">$450 <span class="tier-cadence">/ month</span></p>
+          </div>
+          <p class="tier-desc">
+            Continuous schema drift protection, model-upgrade A/B trajectory evals, and monthly token-waste optimization for active agent teams.
+          </p>
+          <ul class="tier-list">
+            <li>Nightly MCP schema drift &amp; rug-pull lockfile monitoring</li>
+            <li>Model-upgrade A/B trajectory evals before switching models</li>
+            <li>Monthly token-waste &amp; prompt-cache optimization reports</li>
+            <li>Priority rule updates for new MCP &amp; agent client formats</li>
+          </ul>
+          <div class="tier-cta">
+            <a class="btn btn-secondary" href="https://github.com/randysalars/agentops-kit/issues/new?title=Agent-Ops+Care+Retainer+Inquiry" target="_blank" rel="noopener noreferrer">Inquire via GitHub Issues</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <p class="footer-title">Zero Telemetry · Zero Uploads</p>
+        <p class="footer-text">
+          Enforced by HTTP header <code>Content-Security-Policy: connect-src 'none'</code>. Calculator inputs, workflow paths, and tool manifests stay strictly in browser memory.
+        </p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">Transparent ROI Modeling</p>
+        <p class="footer-text">
+          ROI estimates apply published list input rates and explicit assumptions (22 workdays/mo, ~260 tok/tool, 15,000 avg non-schema payload tok/turn). Verify against your actual trace logs with <code>swarmtrace</code>.
+        </p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">Open-Core Suite Repositories</p>
+        <p class="footer-text">
+          MIT-licensed:
+          <a href="https://github.com/randysalars/agentops-kit" target="_blank" rel="noopener noreferrer">agentops-kit</a> ·
+          <a href="https://github.com/randysalars/mcpcheck-cli" target="_blank" rel="noopener noreferrer">mcpcheck-cli</a> ·
+          <a href="https://github.com/randysalars/agentgate-cli" target="_blank" rel="noopener noreferrer">agentgate-cli</a> ·
+          <a href="https://github.com/randysalars/swarmtrace-cli" target="_blank" rel="noopener noreferrer">swarmtrace-cli</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
