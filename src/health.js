@@ -9,6 +9,7 @@ export const SUITE_WORKERS = Object.freeze([
   { id: 'agentops-kit', name: 'AgentOps Kit Hub', url: 'https://agentops-kit.randy-232.workers.dev' },
   { id: 'mcpcheck-audit', name: 'MCPCheck Workbench', url: 'https://mcpcheck-audit.randy-232.workers.dev' },
   { id: 'agentgate-audit', name: 'AgentGate Workbench', url: 'https://agentgate-audit.randy-232.workers.dev' },
+  { id: 'agentgate-relay', name: 'AgentGate Relay', url: 'https://agentgate-relay.randy-232.workers.dev' },
   { id: 'swarmtrace-audit', name: 'SwarmTrace Workbench', url: 'https://swarmtrace-audit.randy-232.workers.dev' },
 ]);
 

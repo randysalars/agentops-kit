@@ -291,7 +291,8 @@ describe('Live suite health checker', () => {
     assert.throws(() => validateHealthUrl('https://user:pass@example.com'), /credentials/i);
     assert.throws(() => validateHealthUrl('https://token@example.com'), /credentials/i);
 
-    assert.equal(SUITE_WORKERS.length, 4);
+    assert.equal(SUITE_WORKERS.length, 5);
+    assert.ok(SUITE_WORKERS.some((w) => w.id === 'agentgate-relay'));
   });
 
   it('passes against local healthy HTTP server with _headers and 404 probe, and flags degraded server', async () => {
