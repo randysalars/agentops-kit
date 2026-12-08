@@ -174,7 +174,7 @@ export function generateWorkflowYaml(options = {}) {
     '        uses: actions/checkout@v4',
     '',
     '      - name: AgentGate Security Audit',
-    '        uses: randysalars/agentgate-cli@v0.2.0',
+    '        uses: randysalars/agentgate-cli@v0.2.3',
     '        with:',
     `          target-dir: ${targetDir}`,
     `          fail-on: ${failOn}`,

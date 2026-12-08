@@ -126,7 +126,7 @@ describe('generateWorkflowYaml', () => {
     const yaml = generateWorkflowYaml();
     assert.match(yaml, /permissions:\n  contents: read\n/);
     assert.doesNotMatch(yaml, /security-events: write/);
-    assert.match(yaml, /uses: randysalars\/agentgate-cli@v0\.2\.0/);
+    assert.match(yaml, /uses: randysalars\/agentgate-cli@v0\.2\.3/);
     assert.match(yaml, /target-dir: \./);
     assert.match(yaml, /fail-on: high/);
     assert.match(yaml, /github-summary: 'true'/);
