@@ -38,16 +38,49 @@ Ready-to-edit distribution drafts and B2B monetization structure for the five-re
 
 Target B2B teams running autonomous coding agents, internal MCP servers, or multi-agent workflows ($49 to $199+/mo recurring software or fixed-price hardening sprints):
 
-1. **AI Agent & MCP Hardening Sprint ($1,500 fixed price, 3 to 5 days):**
-   - Full `mcpcheck` 3-model schema normalization + token-tax reduction (trimming bloated `tools/list` prompts).
-   - `agentgate` CI gate, SHA-256 MCP tool lockfiles, Claude/Codex `PreToolUse` firewall hooks, and isolated dev/prod credential boundaries.
-   - `swarmtrace` baseline cost/cache-hit audit + automated CI regression evals.
-2. **Monthly Agent-Ops Care Retainer ($450/mo):**
-   - Nightly MCP schema drift & rug-pull monitoring, model-upgrade A/B trajectory evals, and monthly token-waste optimization reports.
-3. **Hosted AgentGate Relay ($49/mo Team, $199/mo Org — or $0 MIT Self-Hosted):**
+1. **MCP Schema & Token-Tax Rescue (`$399 (Fixed Scope · 48h delivery)`):**
+   - **Payment Terms:** `100% fixed fee ($399) via Stripe Payment Link or Contra rail` (`https://buy.stripe.com/4gMeVe1zS3m5flq2Lx2Fa0c`)
+   - Fix OpenAI Strict & Gemini breaking tool schemas
+   - Cut recurring tools/list prompt token tax
+   - Deliver reviewed Pull Request + agentgate.lock.json + CI gate
+2. **AI Agent & MCP Hardening Sprint (`$1,500 (5-7 days · $750 upfront / $750 on final PR)`):**
+   - **Payment Terms:** `50/50 split ($750 upfront / $750 on final PR) + 1-page MSA via Stripe or Contra` (`https://buy.stripe.com/aFa6oIfqI4q9ddi0Dp2Fa0d`)
+   - `mcpcheck` 3-model schema compliance (Claude, OpenAI Strict, Gemini)
+   - `agentgate` command firewall + Claude/Codex `PreToolUse` hooks
+   - Dev/prod credential isolation review + SHA-256 lockfiles
+   - `swarmtrace` cost/cache baseline + JUnit CI regression evals
+3. **Monthly Agent-Ops Care Retainer (`$450/mo (Up to 4 reviewed PRs/mo)`):**
+   - **Payment Terms:** `$450/month recurring via Stripe Payment Link or Contra rail` (`https://buy.stripe.com/28E4gAdiA6yh3CIadZ2Fa0e`)
+   - Weekly MCP schema drift & rug-pull lockfile monitoring
+   - Model-upgrade A/B trajectory evals before switching models
+   - Priority triage & up to 4 reviewed PRs per month
+4. **Hosted AgentGate Relay ($49/mo Team, $199/mo Org, or $0 MIT Self-Hosted):**
    - Live Cloudflare Workers Slack Human-in-the-Loop approval relay (`https://agentgate-relay.randy-232.workers.dev`) for `agentgate proxy`, with multi-tenant KV isolation, HMAC-SHA256 + 300-second replay protection, and tamper-evident JSONL compliance ledgers.
 
-## 4. Autonomous Multi-Repo Maintenance Runbook
+## 4. Founder B2B Outbound Workflow
+
+1. **LinkedIn Proof Post + Profile CTA:**
+   - Publish one concrete before-and-after breakdown per week (for example, turning an OpenAI Strict failing MCP manifest from Grade F to Grade A and cutting `tools/list` prompt token tax by 40%+).
+   - Point the profile featured CTA and post comment link directly to the zero-upload hub (`https://agentops-kit.randy-232.workers.dev`) and the `$399` 48h Rescue checkout link.
+2. **5-Minute Loom Handraiser (Ask Before Sending Video):**
+   - Never drop an unsolicited video link in message one. Send a two-line DM or email after spotting a public `.mcp.json`, Claude/Codex workflow, or open MCP schema issue: ask if they want a 5-minute silent or narrated teardown showing exact schema breaks and token waste.
+   - Record and send the 5-minute Loom only after they reply yes, using local `mcpcheck` and `swarmtrace` output on their public manifest.
+3. **5-Part Short Cold Email (`cold-email-university` / PClub Structure):**
+   - **Part 1 (Observation):** Reference their shipped MCP server, Claude/Codex workflow, or engineering hiring signal.
+   - **Part 2 (Problem & Quantified Cost):** Point out how OpenAI Strict / Gemini schema quirks break tool calls silently while bloated `tools/list` definitions add recurring token tax on every turn.
+   - **Part 3 (Proof):** Cite MIT-licensed offline tools (`mcpcheck-cli`, `agentgate-cli`, `swarmtrace-cli`) running with zero uploads (`CSP: connect-src 'none'`).
+   - **Part 4 (Low-Friction Ask):** Offer a 5-minute Loom audit or the fixed-scope `$399` 48h Rescue PR.
+   - **Part 5 (Sign-Off):** Plain-text signature with repo hub link and zero calendar-link spam in email one.
+4. **Mutual Success Plan (MSP) Milestones:**
+   - **Day 0 (Kickoff):** Scope confirmation, checkout/MSA completion, and read-only repo + sample manifest/trace access.
+   - **Day 1 (Baseline Audit):** Run `mcpcheck`, `agentgate`, and `swarmtrace` locally; share exact schema matrix, token-tax math, and firewall policy diff.
+   - **Day 2 (Rescue Delivery) or Days 2-5 (Sprint PRs):** Open reviewed PRs with fixed schemas, `agentgate.lock.json`, `PreToolUse` firewall hooks, and JUnit CI gate.
+   - **Final Day (Sign-Off & Handoff):** Green CI check on target repo, second-half Sprint invoice release (`$750 on final PR`), and optional handoff to the `$450/mo` Retainer.
+5. **Budget & Security Objection Responses:**
+   - **Security ("We cannot upload proprietary traces, secrets, or MCP configs to third-party SaaS"):** Every CLI runs 100% offline in Node.js (`>=20`, zero runtime dependencies) inside your own GitHub Actions runner, and all web workbenches enforce `Content-Security-Policy: connect-src 'none'` so no manifest or transcript ever leaves the browser tab.
+   - **Budget ("$1,500 is too steep before we prove ROI"):** Start with the `$399` `MCP Schema & Token-Tax Rescue` (48h delivery) to bank immediate token savings and a green CI lockfile PR, or split the `$1,500` Sprint `50/50` (`$750 upfront / $750 on final PR`) so half is gated on merged deliverables.
+
+## 5. Autonomous Multi-Repo Maintenance Runbook
 
 Run checks across all five repositories before cutting any release:
 
