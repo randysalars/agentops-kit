@@ -399,8 +399,13 @@ describe('web/ parity & CSP safety checks', () => {
       const html = fs.readFileSync(path.join(webDir, fileName), 'utf8');
       assert.doesNotMatch(
         html,
-        /<(?:script|link|img|iframe)\b[^>]*\b(?:src|href)\s*=\s*["']https?:\/\//i,
+        /<(?:script|img|iframe)\b[^>]*\b(?:src|href)\s*=\s*["']https?:\/\//i,
         `${fileName} must not load external HTTP(S) assets`,
+      );
+      assert.doesNotMatch(
+        html,
+        /<link\b(?![^>]*\brel\s*=\s*["']canonical["'])[^>]*\bhref\s*=\s*["']https?:\/\//i,
+        `${fileName} must not load external HTTP(S) stylesheets or links`,
       );
       assert.doesNotMatch(
         html,
