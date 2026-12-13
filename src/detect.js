@@ -87,39 +87,53 @@ export function detectRepoProfile(targetDir = '.') {
 
   let visitedFiles = 0;
   const queue = [resolvedDir];
+  let queueIdx = 0;
 
-  while (queue.length > 0 && visitedFiles < MAX_WALK_FILES) {
-    const currentDir = queue.shift();
+  while (queueIdx < queue.length && visitedFiles < MAX_WALK_FILES) {
+    const currentDir = queue[queueIdx++];
     let entries;
     try {
-      entries = fs.readdirSync(currentDir, { withFileTypes: false });
+      entries = fs.readdirSync(currentDir, { withFileTypes: true });
     } catch {
       continue;
     }
 
-    entries.sort();
+    entries.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
 
-    for (const entryName of entries) {
+    for (const entry of entries) {
       if (visitedFiles >= MAX_WALK_FILES) {
         break;
       }
 
-      const fullPath = path.join(currentDir, entryName);
-      const stat = lstatSafe(fullPath);
-      if (!stat || stat.isSymbolicLink()) {
+      const entryName = entry.name;
+      if (entry.isSymbolicLink()) {
         continue;
       }
 
-      if (stat.isDirectory()) {
+      if (entry.isDirectory()) {
         if (SKIP_DIRS.has(entryName)) {
           continue;
         }
-        queue.push(fullPath);
+        queue.push(path.join(currentDir, entryName));
         continue;
       }
 
-      if (!stat.isFile()) {
-        continue;
+      const fullPath = path.join(currentDir, entryName);
+      if (!entry.isFile()) {
+        if (SKIP_DIRS.has(entryName)) {
+          continue;
+        }
+        const stat = lstatSafe(fullPath);
+        if (!stat || stat.isSymbolicLink()) {
+          continue;
+        }
+        if (stat.isDirectory()) {
+          queue.push(fullPath);
+          continue;
+        }
+        if (!stat.isFile()) {
+          continue;
+        }
       }
 
       visitedFiles += 1;

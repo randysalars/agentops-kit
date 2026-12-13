@@ -174,18 +174,29 @@ export async function checkEndpointHealth(
 
   try {
     const rootUrl = new URL('/', baseOrigin).toString();
-    const rootRes = await fetchImpl(rootUrl, {
-      method: 'GET',
-      redirect: 'error',
-      signal: controller.signal,
-    });
+    const notFoundUrl = new URL('/__agentops_404_check__', baseOrigin).toString();
+
+    const [rootRes, notFoundRes] = await Promise.all([
+      fetchImpl(rootUrl, {
+        method: 'GET',
+        redirect: 'error',
+        signal: controller.signal,
+      }),
+      fetchImpl(notFoundUrl, {
+        method: 'GET',
+        redirect: 'error',
+        signal: controller.signal,
+      }),
+    ]);
+
     rootStatus = rootRes.status;
+    notFoundStatus = notFoundRes.status;
 
     const cspHeader = rootRes.headers.get('content-security-policy') || '';
     const frameHeader = (rootRes.headers.get('x-frame-options') || '').trim();
     const nosniffHeader = (rootRes.headers.get('x-content-type-options') || '').trim();
 
-    await cancelBodyQuietly(rootRes);
+    await Promise.all([cancelBodyQuietly(rootRes), cancelBodyQuietly(notFoundRes)]);
 
     if (rootStatus !== 200) {
       errors.push(`GET / returned status ${rootStatus} (expected 200)`);
@@ -205,15 +216,6 @@ export async function checkEndpointHealth(
     if (!nosniffOk) {
       errors.push(`X-Content-Type-Options is "${nosniffHeader || 'missing'}" (expected nosniff)`);
     }
-
-    const notFoundUrl = new URL('/__agentops_404_check__', baseOrigin).toString();
-    const notFoundRes = await fetchImpl(notFoundUrl, {
-      method: 'GET',
-      redirect: 'error',
-      signal: controller.signal,
-    });
-    notFoundStatus = notFoundRes.status;
-    await cancelBodyQuietly(notFoundRes);
 
     if (notFoundStatus !== 404) {
       errors.push(`GET /__agentops_404_check__ returned status ${notFoundStatus} (expected 404)`);
