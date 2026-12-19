@@ -417,7 +417,7 @@
       lines.push(
         '',
         '      - name: AgentGate Config & Secret Audit',
-        '        uses: randysalars/agentgate-cli@v0.2.3',
+        '        uses: randysalars/agentgate-cli@v0.2.4',
         '        with:',
         '          target-dir: .',
         `          fail-on: ${config.failOn}`,
@@ -430,7 +430,7 @@
       lines.push(
         '',
         '      - name: MCPCheck 3-Model Schema Gate',
-        '        uses: randysalars/mcpcheck-cli@v0.1.0',
+        '        uses: randysalars/mcpcheck-cli@v0.1.1',
         '        with:',
         `          tools-file: '${config.toolsPath}'`,
         `          fail-on: ${config.failOn}`,
@@ -444,7 +444,7 @@
         '',
         `      # Session budget target: $${config.maxUsdDisplay} USD (agentgate.policy.json)`,
         '      - name: SwarmTrace CI Eval Gate',
-        '        uses: randysalars/swarmtrace-cli@v0.1.0',
+        '        uses: randysalars/swarmtrace-cli@v0.1.1',
         '        with:',
         `          trace-file: '${config.tracePath}'`,
         "          rules-file: 'swarmtrace.eval.json'",

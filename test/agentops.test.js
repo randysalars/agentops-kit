@@ -127,7 +127,7 @@ describe('generateWorkflowYaml', () => {
     const yaml = generateWorkflowYaml();
     assert.match(yaml, /permissions:\n  contents: read\n/);
     assert.doesNotMatch(yaml, /security-events: write/);
-    assert.match(yaml, /uses: randysalars\/agentgate-cli@v0\.2\.3/);
+    assert.match(yaml, /uses: randysalars\/agentgate-cli@v0\.2\.4/);
     assert.match(yaml, /target-dir: \./);
     assert.match(yaml, /fail-on: high/);
     assert.match(yaml, /github-summary: 'true'/);
@@ -162,10 +162,10 @@ describe('generateWorkflowYaml', () => {
     });
     assert.match(yaml, /permissions:\n  contents: read\n  security-events: write\n/);
     assert.match(yaml, /uses: github\/codeql-action\/upload-sarif@v3/);
-    assert.match(yaml, /uses: randysalars\/mcpcheck-cli@v0\.1\.0/);
+    assert.match(yaml, /uses: randysalars\/mcpcheck-cli@v0\.1\.1/);
     assert.match(yaml, /tools-file: mcp\/tools\.json/);
     assert.match(yaml, /export-lock: agentgate\.lock\.json/);
-    assert.match(yaml, /uses: randysalars\/swarmtrace-cli@v0\.1\.0/);
+    assert.match(yaml, /uses: randysalars\/swarmtrace-cli@v0\.1\.1/);
     assert.match(yaml, /trace-file: artifacts\/agent-trace\.jsonl/);
     assert.match(yaml, /rules-file: swarmtrace\.eval\.json/);
     assert.match(yaml, /junit-file: swarmtrace-junit\.xml/);

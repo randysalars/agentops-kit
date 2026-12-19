@@ -174,7 +174,7 @@ export function generateWorkflowYaml(options = {}) {
     '        uses: actions/checkout@v4',
     '',
     '      - name: AgentGate Security Audit',
-    '        uses: randysalars/agentgate-cli@v0.2.3',
+    '        uses: randysalars/agentgate-cli@v0.2.4',
     '        with:',
     `          target-dir: ${targetDir}`,
     `          fail-on: ${failOn}`,
@@ -197,7 +197,7 @@ export function generateWorkflowYaml(options = {}) {
     lines.push(
       '',
       '      - name: MCPCheck Schema & Token-Tax Audit',
-      '        uses: randysalars/mcpcheck-cli@v0.1.0',
+      '        uses: randysalars/mcpcheck-cli@v0.1.1',
       '        with:',
       `          tools-file: ${resolvedToolsFile}`,
       `          fail-on: ${failOn}`,
@@ -210,7 +210,7 @@ export function generateWorkflowYaml(options = {}) {
     lines.push(
       '',
       '      - name: SwarmTrace Forensics & CI Eval',
-      '        uses: randysalars/swarmtrace-cli@v0.1.0',
+      '        uses: randysalars/swarmtrace-cli@v0.1.1',
       '        with:',
       `          trace-file: ${resolvedTraceFile}`,
       '          rules-file: swarmtrace.eval.json',
