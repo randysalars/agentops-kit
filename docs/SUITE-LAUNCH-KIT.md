@@ -34,6 +34,32 @@ Ready-to-edit distribution drafts and B2B monetization structure for the five-re
 >
 > Drop in a Claude Code, Codex, or OpenTelemetry JSONL trace and it computes per-turn USD spend, prompt-cache hit rate, repeated tool-loop waste (`ST-LOOP-001`), error thrashing (`ST-THRASH-001`), mid-session cache busts (`ST-CACHE-001`), and exports deterministic JUnit CI evals plus a matching `agentgate.policy.json`.
 
+### Draft C: X Launch Thread (`@randysalars`) — Agent Governance + Paid Hosted Relay
+**Post 1:**
+Every team shipping coding agents and MCP servers in 2027 hits the same 4 failure modes:
+1. OpenAI Strict & Gemini silently reject MCP schemas
+2. Bloated `tools/list` definitions burn thousands of tokens per turn
+3. Unpinned MCP servers + raw shell access create real security debt
+4. Agents loop overnight with no budget cap or human-approval gate
+
+So I open-sourced a zero-dependency, zero-upload Agent-Ops suite (MIT):
+
+**Post 2:**
+All 5 tools run locally in Node >=20 (zero runtime deps) and every browser workbench enforces `CSP: connect-src 'none'` — configs and traces never leave your tab:
+• `mcpcheck-cli` — 3-model schema check + token-tax calculator
+• `agentgate-cli` — offline config auditor, destructive command firewall, SHA-256 tool lockfile, budget breaker
+• `agentgate-relay` — Slack Block Kit human-in-the-loop approval relay on Cloudflare Durable Objects (MIT self-host or $49/mo managed Team tier)
+• `swarmtrace-cli` — offline Claude Code / Codex cost flamegraph & CI evals
+
+**Post 3:**
+Dogfooding paid off immediately: running `agentgate audit` on two of my own GitHub Actions deploy repos caught 3 unpinned `npx wrangler@4` invocations (Grade C → Grade A in one commit).
+
+Bootstrap all 3 CI gates in one command:
+`npx git+https://github.com/randysalars/agentops-kit.git init .`
+
+Hub + ROI calculator + `/llms.txt`: https://agentops-kit.randy-232.workers.dev
+Live Slack HITL simulator & Team Relay ($49/mo): https://agentgate-relay.randy-232.workers.dev
+
 ## 3. B2B Commercial Offer & Monetization Path
 
 Target B2B teams running autonomous coding agents, internal MCP servers, or multi-agent workflows ($49 to $199+/mo recurring software or fixed-price hardening sprints):
@@ -54,8 +80,12 @@ Target B2B teams running autonomous coding agents, internal MCP servers, or mult
    - Weekly MCP schema drift & rug-pull lockfile monitoring
    - Model-upgrade A/B trajectory evals before switching models
    - Priority triage & up to 4 reviewed PRs per month
-4. **Hosted AgentGate Relay ($49/mo Team, $199/mo Org, or $0 MIT Self-Hosted):**
-   - Live Cloudflare Workers Slack Human-in-the-Loop approval relay (`https://agentgate-relay.randy-232.workers.dev`) for `agentgate proxy`, with multi-tenant KV isolation, HMAC-SHA256 + 300-second replay protection, and tamper-evident JSONL compliance ledgers.
+4. **Hosted AgentGate Relay ($49/mo Team, $199/mo Org, $999/mo Enterprise, or $0 MIT Self-Hosted):**
+   - Live Cloudflare Workers Durable Objects Slack Human-in-the-Loop approval relay (`https://agentgate-relay.randy-232.workers.dev`) for `agentgate proxy`, with HMAC-SHA256 + 300-second replay protection, single-use parameter-bound tickets, tamper-evident JSONL compliance ledgers, and self-serve post-checkout token claim at `/v1/claim`:
+     - **Team ($49/mo, 10,000 tickets/mo):** `https://buy.stripe.com/14AeVe92kf4Nehmcm72Fa0f`
+     - **Org ($199/mo, 100,000 tickets/mo):** `https://buy.stripe.com/8x28wQ6Uc09Tehm1Ht2Fa0g`
+     - **Enterprise ($999/mo, 1,000,000 tickets/mo + SOC2/ISO compliance report):** `https://buy.stripe.com/8x23cw7Yg5ud4GM2Lx2Fa0k`
+   - Machine-readable agent discovery available at `/llms.txt` across `agentops-kit`, `agentgate-audit`, and `agentgate-relay`.
 
 ## 4. Founder B2B Outbound Workflow
 
