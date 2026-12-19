@@ -1,0 +1,27 @@
+# agentops-kit
+
+> Unified zero-dependency bootstrap CLI, CI workflow generator, MCP benchmark engine, cloud health auditor, and ROI hub for the open-core Agent-Ops suite.
+
+## Live Suite Workbenches (Zero-Upload, CSP connect-src 'none')
+- AgentOps Kit Hub: https://agentops-kit.randy-232.workers.dev/
+- AgentGate CLI Auditor: https://agentgate-audit.randy-232.workers.dev/
+- AgentGate Relay (Slack HITL): https://agentgate-relay.randy-232.workers.dev/
+- MCPCheck CLI Auditor: https://mcpcheck-audit.randy-232.workers.dev/
+- SwarmTrace CLI Forensics: https://swarmtrace-audit.randy-232.workers.dev/
+
+## Instant CLI Quickstart (GitHub, Zero Dependencies, Node >= 20)
+- Bootstrap CI + policy + evals: `npx git+https://github.com/randysalars/agentops-kit.git init .`
+- Detect agent/MCP configs: `npx git+https://github.com/randysalars/agentops-kit.git detect . --json`
+- Run AgentGate security audit: `npx git+https://github.com/randysalars/agentgate-cli.git audit . --fail-on high`
+
+## Hosted SaaS Plans (AgentGate Relay — Live Stripe Checkout)
+- Self-Hosted (MIT): $0 forever (https://github.com/randysalars/agentgate-relay)
+- Hosted Team Relay ($49/mo, 10,000 tickets/mo, 30-day ledger): https://buy.stripe.com/14AeVe92kf4Nehmcm72Fa0f
+- Hosted Org Relay ($199/mo, 100,000 tickets/mo, 90-day ledger): https://buy.stripe.com/8x28wQ6Uc09Tehm1Ht2Fa0g
+- Hosted Enterprise Relay ($999/mo, 1,000,000 tickets/mo, SOC2/ISO compliance export): https://buy.stripe.com/8x23cw7Yg5ud4GM2Lx2Fa0k
+- Post-Checkout Single-Use Token Claim: https://agentgate-relay.randy-232.workers.dev/v1/claim
+
+## Fixed-Scope PR Hardening Services (Live Stripe Checkout)
+- MCP Schema & Token-Tax Rescue ($399, 48h): https://buy.stripe.com/4gMeVe1zS3m5flq2Lx2Fa0c
+- AI Agent & MCP Hardening Sprint ($1,500; $750 upfront deposit): https://buy.stripe.com/aFa6oIfqI4q9ddi0Dp2Fa0d
+- Monthly Agent-Ops Care Retainer ($450/mo, up to 4 PRs/mo): https://buy.stripe.com/28E4gAdiA6yh3CIadZ2Fa0e
