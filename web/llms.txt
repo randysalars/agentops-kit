@@ -3,11 +3,11 @@
 > Unified zero-dependency bootstrap CLI, CI workflow generator, MCP benchmark engine, cloud health auditor, and ROI hub for the open-core Agent-Ops suite.
 
 ## Live Suite Workbenches (Zero-Upload, CSP connect-src 'none')
-- AgentOps Kit Hub: https://agentops-kit.randy-232.workers.dev/
-- AgentGate CLI Auditor: https://agentgate-audit.randy-232.workers.dev/
-- AgentGate Relay (Slack HITL): https://agentgate-relay.randy-232.workers.dev/
-- MCPCheck CLI Auditor: https://mcpcheck-audit.randy-232.workers.dev/
-- SwarmTrace CLI Forensics: https://swarmtrace-audit.randy-232.workers.dev/
+- AgentOps Kit Hub: https://agentops.salars.net/
+- AgentGate CLI Auditor: https://agentgate.salars.net/
+- AgentGate Relay (Slack HITL): https://relay.salars.net/
+- MCPCheck CLI Auditor: https://mcpcheck.salars.net/
+- SwarmTrace CLI Forensics: https://swarmtrace.salars.net/
 
 ## Instant CLI Quickstart (GitHub, Zero Dependencies, Node >= 20)
 - Bootstrap CI + policy + evals: `npx git+https://github.com/randysalars/agentops-kit.git init .`

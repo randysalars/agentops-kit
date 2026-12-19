@@ -26,8 +26,8 @@ jobs:
       - name: Verify agentgate-relay live API health and fail-closed auth
         run: |
           set -euo pipefail
-          HEALTH_CODE="$(curl -sS -o /tmp/relay-health.json -w '%{http_code}' https://agentgate-relay.randy-232.workers.dev/health)"
-          APPROVALS_CODE="$(curl -sS -o /tmp/relay-approvals.json -w '%{http_code}' https://agentgate-relay.randy-232.workers.dev/v1/approvals)"
+          HEALTH_CODE="$(curl -sS -o /tmp/relay-health.json -w '%{http_code}' https://relay.salars.net/health)"
+          APPROVALS_CODE="$(curl -sS -o /tmp/relay-approvals.json -w '%{http_code}' https://relay.salars.net/v1/approvals)"
           echo "agentgate-relay /health=${HEALTH_CODE}, /v1/approvals=${APPROVALS_CODE}"
           [ "$HEALTH_CODE" = "200" ]
           [ "$APPROVALS_CODE" = "503" ] || [ "$APPROVALS_CODE" = "401" ]
