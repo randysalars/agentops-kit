@@ -13,11 +13,13 @@
     "data",
     "web",
     "docs",
+    "examples",
+    "skills",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
-    "test": "node --test test/*.test.js",
+    "test": "node --test test/*.test.js examples/agentic-rework-demo/*.test.mjs",
     "check": "npm test"
   },
   "engines": {
