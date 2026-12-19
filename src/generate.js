@@ -385,3 +385,19 @@ export function generateClaudeHookSnippet() {
     },
   };
 }
+
+/**
+ * Generates a verifiable GitHub Actions workflow status badge markdown snippet
+ * for .github/workflows/agent-ops-gate.yml (no spoofable static grade badges).
+ *
+ * @param {string} [repoSlug='<OWNER>/<REPO>']
+ * @returns {string}
+ */
+export function generateWorkflowBadgeSnippet(repoSlug = '<OWNER>/<REPO>') {
+  const safeSlug =
+    typeof repoSlug === 'string' && /^[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+$/.test(repoSlug)
+      ? repoSlug
+      : '<OWNER>/<REPO>';
+  const workflowUrl = `https://github.com/${safeSlug}/actions/workflows/agent-ops-gate.yml`;
+  return `[![Agent-Ops Gate](${workflowUrl}/badge.svg)](${workflowUrl})`;
+}

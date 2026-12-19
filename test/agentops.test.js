@@ -11,6 +11,7 @@ import {
   generateClaudeHookSnippet,
   generateEvalJson,
   generatePolicyJson,
+  generateWorkflowBadgeSnippet,
   generateWorkflowYaml,
 } from '../src/generate.js';
 
@@ -277,6 +278,17 @@ describe('generatePolicyJson, generateEvalJson, generateClaudeHookSnippet', () =
         ],
       },
     });
+  });
+
+  it('generates verifiable GitHub Actions workflow badge snippet and rejects unsafe slugs', () => {
+    assert.equal(
+      generateWorkflowBadgeSnippet('randysalars/agentops-kit'),
+      '[![Agent-Ops Gate](https://github.com/randysalars/agentops-kit/actions/workflows/agent-ops-gate.yml/badge.svg)](https://github.com/randysalars/agentops-kit/actions/workflows/agent-ops-gate.yml)',
+    );
+    assert.equal(
+      generateWorkflowBadgeSnippet('../evil/repo?x=1'),
+      '[![Agent-Ops Gate](https://github.com/<OWNER>/<REPO>/actions/workflows/agent-ops-gate.yml/badge.svg)](https://github.com/<OWNER>/<REPO>/actions/workflows/agent-ops-gate.yml)',
+    );
   });
 });
 

@@ -14,6 +14,7 @@ import {
   generateClaudeHookSnippet,
   generateEvalJson,
   generatePolicyJson,
+  generateWorkflowBadgeSnippet,
   generateWorkflowYaml,
 } from '../src/generate.js';
 import {
@@ -333,6 +334,7 @@ function handleInit(positionals, flags) {
   const policyJson = `${JSON.stringify(generatePolicyJson({ maxUsd }), null, 2)}\n`;
   const evalJson = `${JSON.stringify(generateEvalJson({ maxUsd }), null, 2)}\n`;
   const claudeHookSnippet = generateClaudeHookSnippet();
+  const workflowBadgeSnippet = generateWorkflowBadgeSnippet();
 
   const plannedFiles = [
     { relPath: '.github/workflows/agent-ops-gate.yml', content: workflowYaml },
@@ -385,6 +387,7 @@ function handleInit(positionals, flags) {
             swarmtrace: includeSwarmtrace,
           },
           claudeHookSnippet,
+          workflowBadgeSnippet,
         },
         null,
         2,
@@ -404,6 +407,8 @@ function handleInit(positionals, flags) {
     lines.push('Re-run without --dry-run to write these files.');
   } else {
     lines.push(
+      'Verifiable GitHub Actions README badge (replace <OWNER>/<REPO>):',
+      `  ${workflowBadgeSnippet}`,
       'Optional Claude Code PreToolUse hook (.claude/settings.json):',
       JSON.stringify(claudeHookSnippet, null, 2),
     );
