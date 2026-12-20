@@ -16,12 +16,14 @@
 
 ## Hosted SaaS Plans (AgentGate Relay — Live Stripe Checkout)
 - Self-Hosted (MIT): $0 forever (https://github.com/randysalars/agentgate-relay)
-- Hosted Team Relay ($49/mo, 10,000 tickets/mo, 30-day ledger): https://buy.stripe.com/14AeVe92kf4Nehmcm72Fa0f
-- Hosted Org Relay ($199/mo, 100,000 tickets/mo, 90-day ledger): https://buy.stripe.com/8x28wQ6Uc09Tehm1Ht2Fa0g
-- Hosted Enterprise Relay ($999/mo, 1,000,000 tickets/mo, SOC2/ISO compliance export): https://buy.stripe.com/8x23cw7Yg5ud4GM2Lx2Fa0k
+- Hosted Team Relay ($49/mo, 10,000 tickets/mo, 30-day ledger, includes Claude Code & MCP Lockdown Kit): https://buy.stripe.com/14AeVe92kf4Nehmcm72Fa0f
+- Hosted Org / Multi-Client Agency Relay ($199/mo, 100,000 tickets/mo, 90-day ledger, includes Lockdown Kit): https://buy.stripe.com/8x28wQ6Uc09Tehm1Ht2Fa0g
+- Hosted Enterprise Relay ($999/mo, 1,000,000 tickets/mo, SOC2/ISO GET /v1/compliance/report): https://buy.stripe.com/8x23cw7Yg5ud4GM2Lx2Fa0k
 - Post-Checkout Single-Use Token Claim: https://relay.salars.net/v1/claim
 
 ## Fixed-Scope PR Hardening Services (Live Stripe Checkout)
-- MCP Schema & Token-Tax Rescue ($399, 48h): https://buy.stripe.com/4gMeVe1zS3m5flq2Lx2Fa0c
-- AI Agent & MCP Hardening Sprint ($1,500; $750 upfront deposit): https://buy.stripe.com/aFa6oIfqI4q9ddi0Dp2Fa0d
+- Claude Code & MCP Security Rescue ($399, 48h, 100% credited to Sprint): https://buy.stripe.com/4gMeVe1zS3m5flq2Lx2Fa0c
+- AI Agent & MCP Hardening Sprint ($1,500; $750 upfront; $1,200 agency wholesale; includes 60d Hosted Relay): https://buy.stripe.com/aFa6oIfqI4q9ddi0Dp2Fa0d
 - Monthly Agent-Ops Care Retainer ($450/mo, up to 4 PRs/mo): https://buy.stripe.com/28E4gAdiA6yh3CIadZ2Fa0e
+- Agency Wholesale & Commission-Free vCISO Partner Delivery: randy@salars.net (Ranmon Inc, Silver City, NM)
+- 4-Stage Synthetic Demo: https://github.com/randysalars/agentops-kit/tree/master/examples/agentic-rework-demo

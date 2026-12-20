@@ -18,17 +18,17 @@ const SPRINT_MIN_TEAM_SIZE = 5;
 export const COMMERCIAL_PACKAGES = Object.freeze({
   rescue: Object.freeze({
     id: 'rescue',
-    name: 'MCP Schema & Token-Tax Rescue',
+    name: 'Claude Code & MCP Security Rescue',
     priceUsd: 399,
     billingCycle: 'one-time',
     deliveryWindow: '48h',
-    priceLabel: '$399 (Fixed Scope · 48h delivery)',
-    paymentTerms: '100% fixed fee ($399) via Stripe Payment Link or Contra rail',
+    priceLabel: '$399 (Fixed Scope · 48h delivery · 100% credited to Sprint)',
+    paymentTerms: '100% fixed fee ($399, 100% credited to $1,500 Sprint within 30 days) via Stripe or Contra',
     checkoutUrl: 'https://buy.stripe.com/4gMeVe1zS3m5flq2Lx2Fa0c',
-    issueTitle: 'MCP Schema & Token-Tax Rescue ($399) Inquiry',
+    issueTitle: 'Claude Code & MCP Security Rescue ($399) Inquiry',
     deliverables: Object.freeze([
-      'Fix OpenAI Strict & Gemini breaking tool schemas',
-      'Cut recurring tools/list prompt token tax',
+      'Audit & harden Claude Code (PreToolUse / managed-settings.json) & MCP configs',
+      'Fix OpenAI Strict & Gemini breaking tool schemas + cut tools/list token tax',
       'Deliver reviewed Pull Request + agentgate.lock.json + CI gate',
     ]),
   }),
@@ -40,12 +40,12 @@ export const COMMERCIAL_PACKAGES = Object.freeze({
     deliveryWindow: '5-7 days',
     priceLabel: '$1,500 (5-7 days · $750 upfront / $750 on final PR)',
     paymentTerms:
-      '50/50 split ($750 upfront / $750 on final PR) + 1-page MSA via Stripe or Contra',
+      '50/50 split ($750 upfront / $750 on final PR) + 1-page MSA ($1,200 agency wholesale) via Stripe or Contra',
     checkoutUrl: 'https://buy.stripe.com/aFa6oIfqI4q9ddi0Dp2Fa0d',
     issueTitle: 'AI Agent & MCP Hardening Sprint ($1,500) Inquiry',
     deliverables: Object.freeze([
       'mcpcheck 3-model schema compliance (Claude, OpenAI Strict, Gemini)',
-      'agentgate command firewall + Claude/Codex PreToolUse hooks',
+      'agentgate command firewall + Claude Code managed-settings.json & PreToolUse hooks',
       'Dev/prod credential isolation review + SHA-256 lockfiles',
       'swarmtrace cost/cache baseline + JUnit CI regression evals',
       '60 days Hosted AgentGate Relay Team ($49/mo) pre-wired for Slack HITL approvals',
@@ -190,7 +190,7 @@ export function recommendCommercialPackage(signals = {}) {
   } else {
     packageId = 'rescue';
     rationale =
-      'Fixed-scope 48h MCP Schema & Token-Tax Rescue ($399) is the fastest entry tier to repair schema incompatibilities, trim tools/list token tax, and ship an agentgate.lock.json CI gate.';
+      'Fixed-scope 48h Claude Code & MCP Security Rescue ($399, 100% credited to Sprint) is the fastest entry tier to harden PreToolUse/managed-settings.json, repair schema incompatibilities, trim tools/list token tax, and ship an agentgate.lock.json CI gate.';
   }
 
   const selectedPackage = COMMERCIAL_PACKAGES[packageId];

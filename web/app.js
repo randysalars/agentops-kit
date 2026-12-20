@@ -15,13 +15,13 @@
   const INTAKE_PACKAGES = {
     rescue: {
       id: 'rescue',
-      name: 'MCP Schema & Token-Tax Rescue',
-      priceLabel: '$399 (Fixed Scope · 48h delivery)',
-      paymentTerms: '100% fixed fee ($399) via Stripe Payment Link or Contra rail',
-      issueTitle: 'MCP Schema & Token-Tax Rescue ($399) Inquiry',
+      name: 'Claude Code & MCP Security Rescue',
+      priceLabel: '$399 (Fixed Scope · 48h delivery · 100% credited to Sprint)',
+      paymentTerms: '100% fixed fee ($399, 100% credited to $1,500 Sprint within 30 days) via Stripe or Contra',
+      issueTitle: 'Claude Code & MCP Security Rescue ($399) Inquiry',
       deliverables: [
-        'Fix OpenAI Strict & Gemini breaking tool schemas',
-        'Cut recurring tools/list prompt token tax',
+        'Audit & harden Claude Code (PreToolUse / managed-settings.json) & MCP configs',
+        'Fix OpenAI Strict & Gemini breaking tool schemas + cut tools/list token tax',
         'Deliver reviewed Pull Request + agentgate.lock.json + CI gate',
       ],
     },
@@ -29,14 +29,14 @@
       id: 'sprint',
       name: 'AI Agent & MCP Hardening Sprint',
       priceLabel: '$1,500 (5-7 days · $750 upfront / $750 on final PR)',
-      paymentTerms: '50/50 split ($750 upfront / $750 on final PR) + 1-page MSA via Stripe or Contra',
+      paymentTerms: '50/50 split ($750 upfront / $750 on final PR) + 1-page MSA ($1,200 agency wholesale) via Stripe or Contra',
       issueTitle: 'AI Agent & MCP Hardening Sprint ($1,500) Inquiry',
       deliverables: [
         'mcpcheck 3-model schema compliance (Claude, OpenAI Strict, Gemini)',
-        'agentgate command firewall + Claude/Codex PreToolUse hooks',
+        'agentgate command firewall + Claude Code managed-settings.json & PreToolUse hooks',
         'Dev/prod credential isolation review + SHA-256 lockfiles',
         'swarmtrace cost/cache baseline + JUnit CI regression evals',
-      '60 days Hosted AgentGate Relay Team ($49/mo) pre-wired for Slack HITL approvals',
+        '60 days Hosted AgentGate Relay Team ($49/mo) pre-wired for Slack HITL approvals',
       ],
     },
     retainer: {
