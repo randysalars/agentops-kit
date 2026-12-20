@@ -48,6 +48,7 @@ export const COMMERCIAL_PACKAGES = Object.freeze({
       'agentgate command firewall + Claude/Codex PreToolUse hooks',
       'Dev/prod credential isolation review + SHA-256 lockfiles',
       'swarmtrace cost/cache baseline + JUnit CI regression evals',
+      '60 days Hosted AgentGate Relay Team ($49/mo) pre-wired for Slack HITL approvals',
     ]),
   }),
   retainer: Object.freeze({
